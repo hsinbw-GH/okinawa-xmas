@@ -65,7 +65,7 @@
         }
         /* 底部導覽列安全距離 */
         .pb-safe {
-            padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+            padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
         }
         .nav-safe {
             padding-bottom: env(safe-area-inset-bottom);
@@ -74,6 +74,33 @@
         .check-done {
             text-decoration: line-through;
             color: #94a3b8;
+        }
+        /* 長輩友善大字體優化（預設放大，並支援三段切換） */
+        html {
+            font-size: 18px;
+            transition: font-size 0.15s ease;
+        }
+        html.font-normal { font-size: 16px; }
+        html.font-large  { font-size: 18px; }
+        html.font-xlarge { font-size: 20px; }
+
+        /* 放大內文小字並加寬行距，提升手機閱讀清晰度 */
+        main .text-xs {
+            font-size: 0.875rem !important;
+            line-height: 1.65 !important;
+        }
+        main .text-\[11px\] {
+            font-size: 0.78rem !important;
+            line-height: 1.5 !important;
+        }
+        main .text-\[10px\] {
+            font-size: 0.74rem !important;
+            line-height: 1.45 !important;
+        }
+        /* 底部導覽列字體放大且保持單行不換行 */
+        nav .nav-btn span:last-child {
+            font-size: 12px !important;
+            white-space: nowrap;
         }
     </style>
 </head>
@@ -101,11 +128,17 @@
                         沖繩快樂四日｜電子行前手冊
                     </p>
                 </div>
-                <!-- 右上角緊急聯絡快速鍵 -->
-                <button onclick="switchTab('emergency')" class="shrink-0 flex flex-col items-center justify-center bg-coral-500 hover:bg-coral-600 active:scale-95 transition-all text-white px-2.5 py-2 rounded-2xl shadow-lg border border-white/25">
-                    <span class="text-base leading-none">🆘</span>
-                    <span class="text-[10px] font-bold mt-1 leading-none">緊急聯絡</span>
-                </button>
+                <!-- 右上角功能鍵：字體大小切換 ＋ 緊急聯絡 -->
+                <div class="shrink-0 flex items-center gap-1.5">
+                    <button id="btn-font-size" onclick="cycleFontSize()" class="flex flex-col items-center justify-center bg-white/15 hover:bg-white/25 active:scale-95 transition-all text-white px-2.5 py-2 rounded-2xl border border-white/25">
+                        <span class="text-base leading-none font-black">A+</span>
+                        <span id="font-size-label" class="text-[11px] font-bold mt-1 leading-none">大字</span>
+                    </button>
+                    <button onclick="switchTab('emergency')" class="flex flex-col items-center justify-center bg-coral-500 hover:bg-coral-600 active:scale-95 transition-all text-white px-2.5 py-2 rounded-2xl shadow-lg border border-white/25">
+                        <span class="text-base leading-none">🆘</span>
+                        <span class="text-[11px] font-bold mt-1 leading-none">緊急聯絡</span>
+                    </button>
+                </div>
             </div>
         </header>
 
@@ -1165,438 +1198,39 @@
 
     <script>
         // ==========================================
-        // 1. 高雄 / 台中出發資料切換
+        // 8. 字體大小切換（長輩友善）與頁面初始化
         // ==========================================
-        const cityData = {
-            khh: {
-                badge: '高雄出發',
-                meetTime: '13:50',
-                meetPlace: '高雄小港國際機場 / 華航航空櫃台',
-                outFlight: '中華航空 CI132',
-                outDepTime: '15:50',
-                outDepCity: '高雄 (KHH)',
-                outArrTime: '18:30',
-                inFlight: '中華航空 CI133',
-                inDepTime: '19:30',
-                inArrTime: '20:25',
-                inArrCity: '高雄 (KHH)'
-            },
-            rmq: {
-                badge: '台中出發',
-                meetTime: '14:30',
-                meetPlace: '台中清泉崗機場 / 星宇航空櫃台',
-                outFlight: '星宇航空 JX312',
-                outDepTime: '17:00',
-                outDepCity: '台中 (RMQ)',
-                outArrTime: '19:30',
-                inFlight: '星宇航空 JX313',
-                inDepTime: '20:30',
-                inArrTime: '21:20',
-                inArrCity: '台中 (RMQ)'
-            }
-        };
-
-        function selectCity(city) {
-            const d = cityData[city] || cityData.khh;
-            try { localStorage.setItem('okinawa_city', city); } catch (e) {}
-
-            // 更新按鈕樣式
-            const btnKhh = document.getElementById('btn-city-khh');
-            const btnRmq = document.getElementById('btn-city-rmq');
-            if (city === 'khh') {
-                btnKhh.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-ocean-700 text-white shadow-sm';
-                btnRmq.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-50';
-            } else {
-                btnRmq.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-ocean-700 text-white shadow-sm';
-                btnKhh.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-50';
-            }
-
-            // 更新頁面內容
-            document.getElementById('badge-city-name').textContent = d.badge;
-            document.getElementById('meet-time').textContent = d.meetTime;
-            document.getElementById('meet-place').textContent = d.meetPlace;
-            document.getElementById('out-flight-no').textContent = d.outFlight;
-            document.getElementById('out-dep-time').textContent = d.outDepTime;
-            document.getElementById('out-dep-city').textContent = d.outDepCity;
-            document.getElementById('out-arr-time').textContent = d.outArrTime;
-            document.getElementById('in-flight-no').textContent = d.inFlight;
-            document.getElementById('in-dep-time').textContent = d.inDepTime;
-            document.getElementById('in-arr-time').textContent = d.inArrTime;
-            document.getElementById('in-arr-city').textContent = d.inArrCity;
-        }
-
-        // ==========================================
-        // 2. 分頁導覽切換
-        // ==========================================
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-            const target = document.getElementById('panel-' + tabName);
-            if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('text-ocean-700', 'bg-ocean-50/80');
-                btn.classList.add('text-slate-400');
-            });
-            const activeNav = document.getElementById('nav-' + tabName);
-            if (activeNav) {
-                activeNav.classList.remove('text-slate-400');
-                activeNav.classList.add('text-ocean-700', 'bg-ocean-50/80');
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ==========================================
-        // 3. 每日行程篩選器 & 飛航安全分類切換
-        // ==========================================
-        function filterDay(day) {
-            document.querySelectorAll('.day-filter-btn').forEach(btn => {
-                btn.className = 'day-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200';
-            });
-            const activeBtn = document.getElementById('day-btn-' + day);
-            if (activeBtn) {
-                activeBtn.className = 'day-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-ocean-700 text-white shadow-sm';
-            }
-
-            document.querySelectorAll('.day-card').forEach(card => {
-                card.style.display = (day === 'all' || card.dataset.day === day) ? 'block' : 'none';
-            });
-        }
-
-        function switchBaggageTab(type) {
-            const types = ['carryon', 'checked', 'prohibited'];
-            const activeColors = {
-                carryon: 'bg-emerald-600 text-white shadow-sm',
-                checked: 'bg-amber-500 text-white shadow-sm',
-                prohibited: 'bg-coral-600 text-white shadow-sm'
-            };
-            types.forEach(t => {
-                const btn = document.getElementById('bag-tab-' + t);
-                const panel = document.getElementById('bag-panel-' + t);
-                if (!btn || !panel) return;
-                if (t === type) {
-                    btn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold transition-all ' + activeColors[t];
-                    panel.classList.remove('hidden');
-                } else {
-                    btn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 transition-all';
-                    panel.classList.add('hidden');
-                }
-            });
-        }
-
-        // ==========================================
-        // 4. 飯店司機大字卡 & 地址複製
-        // ==========================================
-        function openTaxiModal() {
-            document.getElementById('taxi-modal').classList.remove('hidden');
-        }
-        function closeTaxiModal() {
-            document.getElementById('taxi-modal').classList.add('hidden');
-        }
-        function copyHotelAddress() {
-            const text = 'RJホテル 沖縄 那覇 〒900-0016 沖縄県那覇市前島3-10-21 TEL:+81 98-866-10111';
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast('已複製飯店日文地址！');
-            } catch (e) {
-                showToast('複製失敗，請長按地址手動複製');
-            }
-            document.body.removeChild(ta);
-        }
-
-        function showToast(msg) {
-            const el = document.getElementById('toast');
-            el.textContent = msg;
-            el.classList.remove('opacity-0');
-            setTimeout(() => el.classList.add('opacity-0'), 2000);
-        }
-
-        // ==========================================
-        // 5. 沖繩輕軌（單軌電車）19 站資料與渲染
-        // ==========================================
-        const monorailStations = [
-            { num: '01', name: '那霸機場', jp: '那覇空港', time: '約 14 分', hot: true, desc: '進出沖繩門戶、機場限定伴手禮' },
-            { num: '02', name: '赤嶺', jp: '赤嶺', time: '約 11 分', hot: false, desc: '日本最南端車站、漫畫倉庫' },
-            { num: '03', name: '小祿', jp: '小禄', time: '約 9 分', hot: true, desc: 'AEON 那霸購物中心、通堂拉麵、大國藥妝' },
-            { num: '04', name: '奧武山公園', jp: '奥武山公園', time: '約 7 分', hot: false, desc: '奧武山公園、沖宮、護國神社' },
-            { num: '05', name: '壺川', jp: '壺川', time: '約 5 分', hot: false, desc: '那霸中央郵局' },
-            { num: '06', name: '旭橋', jp: '旭橋', time: '約 4 分', hot: true, desc: '那霸巴士總站、傑克牛排館、波之上神宮轉乘' },
-            { num: '07', name: '縣廳前', jp: '県庁前', time: '約 2 分', hot: true, desc: '國際通西側入口、琉貿百貨 (RYUBO)' },
-            { num: '08', name: '美榮橋', jp: '美栄橋', time: '飯店最近站', hot: true, isHotel: true, desc: '🏨 距離 RJ 飯店步行約 6 分鐘！往國際通中段、泊港漁市場' },
-            { num: '09', name: '牧志', jp: '牧志', time: '約 2 分', hot: true, desc: '國際通東側、第一牧志公設市場、唐吉訶德、屋台村' },
-            { num: '10', name: '安里', jp: '安里', time: '約 3 分', hot: false, desc: '榮町市場（在地居酒屋美食街）' },
-            { num: '11', name: '歌町', jp: 'おもろまち', time: '約 5 分', hot: true, desc: 'DFS 沖繩免稅店、Naha Main Place、新都心商圈' },
-            { num: '12', name: '古島', jp: '古島', time: '約 7 分', hot: false, desc: '住宅與文教區' },
-            { num: '13', name: '市立病院前', jp: '市立病院前', time: '約 9 分', hot: false, desc: '那霸市立醫院' },
-            { num: '14', name: '儀保', jp: '儀保', time: '約 11 分', hot: false, desc: '首里金城町石疊道周邊' },
-            { num: '15', name: '首里', jp: '首里', time: '約 13 分', hot: true, desc: '世界遺產 首里城公園、首里蕎麥麵' },
-            { num: '16', name: '石嶺', jp: '石嶺', time: '約 15 分', hot: false, desc: '首里石嶺住宅區' },
-            { num: '17', name: '經塚', jp: '経塚', time: '約 17 分', hot: false, desc: 'San-A 經塚 City 商場' },
-            { num: '18', name: '浦添前田', jp: '浦添前田', time: '約 19 分', hot: false, desc: '浦添城跡、浦添大公園（超長溜滑梯）' },
-            { num: '19', name: 'てだこ浦西', jp: 'てだこ浦西', time: '約 21 分', hot: false, desc: '輕軌終點站、轉乘往沖繩中北部高速巴士' }
+        const fontModes = [
+            { key: 'large', label: '大字', toast: '已切換為「大字」模式（預設）' },
+            { key: 'xlarge', label: '特大', toast: '已切換為「特大字」模式' },
+            { key: 'normal', label: '標準', toast: '已切換為「標準字」模式' }
         ];
+        let currentFontKey = 'large';
 
-        function renderMonorail(mode) {
-            const btnAll = document.getElementById('rail-filter-all');
-            const btnHot = document.getElementById('rail-filter-hot');
-            if (mode === 'all') {
-                btnAll.className = 'py-1.5 rounded-lg text-xs font-bold bg-white text-ocean-800 shadow-sm transition-all';
-                btnHot.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 transition-all';
-            } else {
-                btnHot.className = 'py-1.5 rounded-lg text-xs font-bold bg-white text-ocean-800 shadow-sm transition-all';
-                btnAll.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 transition-all';
-            }
-
-            const list = mode === 'hot' ? monorailStations.filter(s => s.hot) : monorailStations;
-            const container = document.getElementById('monorail-list');
-            container.innerHTML = '<div class="absolute left-[23px] top-3 bottom-3 w-0.5 bg-ocean-200"></div>' + list.map(s => {
-                const highlight = s.isHotel
-                    ? 'bg-ocean-50 border-2 border-ocean-500 shadow-sm'
-                    : (s.hot ? 'bg-white border border-slate-200' : 'bg-slate-50/70 border border-slate-100');
-                const dotClass = s.isHotel
-                    ? 'bg-coral-500 ring-4 ring-coral-100'
-                    : (s.hot ? 'bg-ocean-600 ring-4 ring-ocean-50' : 'bg-slate-300');
-                return `
-                    <div class="relative flex items-start gap-3">
-                        <div class="relative z-10 mt-3 w-4 h-4 rounded-full ${dotClass} shrink-0 flex items-center justify-center">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                        </div>
-                        <div class="flex-1 rounded-xl p-2.5 ${highlight}">
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-800 text-white">${s.num}</span>
-                                    <span class="text-sm font-bold text-slate-800">${s.name}</span>
-                                    <span class="text-[11px] text-slate-400">${s.jp}</span>
-                                </div>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${s.isHotel ? 'bg-coral-500 text-white' : 'bg-ocean-50 text-ocean-700'}">${s.time}</span>
-                            </div>
-                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${s.desc}</p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+        function applyFontSize(key, showNotice = false) {
+            const mode = fontModes.find(m => m.key === key) || fontModes[0];
+            currentFontKey = mode.key;
+            const root = document.documentElement;
+            root.classList.remove('font-normal', 'font-large', 'font-xlarge');
+            root.classList.add('font-' + mode.key);
+            const labelEl = document.getElementById('font-size-label');
+            if (labelEl) labelEl.textContent = mode.label;
+            try { localStorage.setItem('okinawa_font_size', mode.key); } catch (e) {}
+            if (showNotice) showToast(mode.toast);
         }
 
-        // ==========================================
-        // 6. 日幣匯率換算器
-        // ==========================================
-        let isTaxFree = false;
-
-        function getRate() {
-            const v = parseFloat(document.getElementById('input-rate').value);
-            return (isNaN(v) || v <= 0) ? 0.215 : v;
+        function cycleFontSize() {
+            const idx = fontModes.findIndex(m => m.key === currentFontKey);
+            const nextMode = fontModes[(idx + 1) % fontModes.length];
+            applyFontSize(nextMode.key, true);
         }
 
-        function onRateChange() {
-            const rate = getRate();
-            try { localStorage.setItem('okinawa_jpy_rate', rate); } catch (e) {}
-            convertFromJPY();
-            renderQuickRateTable();
-        }
-
-        function convertFromJPY() {
-            const jpy = parseFloat(document.getElementById('input-jpy').value);
-            const twdInput = document.getElementById('input-twd');
-            const hint = document.getElementById('taxfree-hint');
-            if (isNaN(jpy)) {
-                twdInput.value = '';
-                hint.textContent = '';
-                return;
-            }
-            const effectiveJpy = isTaxFree ? (jpy / 1.1) : jpy;
-            twdInput.value = Math.round(effectiveJpy * getRate());
-            hint.textContent = isTaxFree ? `免稅後約 ¥${Math.round(effectiveJpy).toLocaleString()}` : '';
-        }
-
-        function convertFromTWD() {
-            const twd = parseFloat(document.getElementById('input-twd').value);
-            const jpyInput = document.getElementById('input-jpy');
-            const hint = document.getElementById('taxfree-hint');
-            if (isNaN(twd)) {
-                jpyInput.value = '';
-                hint.textContent = '';
-                return;
-            }
-            let jpy = twd / getRate();
-            if (isTaxFree) jpy = jpy * 1.1;
-            jpyInput.value = Math.round(jpy);
-            hint.textContent = isTaxFree ? '已反推含稅定價' : '';
-        }
-
-        function addJPY(amount) {
-            const input = document.getElementById('input-jpy');
-            const cur = parseFloat(input.value) || 0;
-            input.value = cur + amount;
-            convertFromJPY();
-        }
-
-        function clearCurrency() {
-            document.getElementById('input-jpy').value = '';
-            document.getElementById('input-twd').value = '';
-            document.getElementById('taxfree-hint').textContent = '';
-        }
-
-        function toggleTaxFree() {
-            isTaxFree = !isTaxFree;
-            const btn = document.getElementById('btn-taxfree');
-            if (isTaxFree) {
-                btn.textContent = '已開啟 (÷1.1)';
-                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white shadow-sm active:scale-95 transition-all';
-            } else {
-                btn.textContent = '未開啟';
-                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-amber-800 border border-amber-300 shadow-sm active:scale-95 transition-all';
-            }
-            convertFromJPY();
-        }
-
-        function renderQuickRateTable() {
-            const rate = getRate();
-            const amounts = [500, 1000, 2000, 3000, 5000, 5500, 10000, 30000];
-            document.getElementById('quick-rate-table').innerHTML = amounts.map(amt => `
-                <button onclick="document.getElementById('input-jpy').value=${amt};convertFromJPY();" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-ocean-50 border border-slate-100 active:scale-[0.98] transition-all">
-                    <span class="font-bold text-slate-700">¥${amt.toLocaleString()}</span>
-                    <span class="font-black text-ocean-700">NT$ ${Math.round(amt * rate).toLocaleString()}</span>
-                </button>
-            `).join('');
-        }
-
-        async function fetchLiveRate() {
-            const btn = document.getElementById('btn-fetch-rate');
-            const status = document.getElementById('rate-status');
-            btn.textContent = '更新中...';
-            try {
-                const res = await fetch('https://open.er-api.com/v6/latest/JPY');
-                const data = await res.json();
-                if (data && data.rates && data.rates.TWD) {
-                    const live = Number(data.rates.TWD.toFixed(4));
-                    document.getElementById('input-rate').value = live;
-                    onRateChange();
-                    status.textContent = '已同步最新市場匯率';
-                    showToast(`匯率已更新：1 JPY = ${live} TWD`);
-                } else {
-                    throw new Error('No rate');
-                }
-            } catch (e) {
-                status.textContent = '離線模式，請手動微調匯率';
-                showToast('目前無法連線更新，可手動輸入匯率');
-            } finally {
-                btn.textContent = '🔄 更新即時匯率';
-            }
-        }
-
-        // ==========================================
-        // 7. 互動式行李清單與個人備忘錄
-        // ==========================================
-        const checklistGroups = [
-            {
-                title: '🛂 重要證件與財務',
-                items: [
-                    { id: 'doc_1', label: '護照（確認效期 6 個月以上）' },
-                    { id: 'doc_2', label: '本電子行前手冊（已存手機）' },
-                    { id: 'doc_3', label: '信用卡及日圓現金' },
-                    { id: 'doc_4', label: '旅遊保險資料' },
-                    { id: 'doc_5', label: '緊急聯絡資訊' },
-                    { id: 'doc_6', label: '國際駕照 / 日文譯本（如有租車）' }
-                ]
-            },
-            {
-                title: '🧥 衣物用品',
-                items: [
-                    { id: 'clo_1', label: '秋裝薄長袖' },
-                    { id: 'clo_2', label: '防風外套（防風防微雨兼早晚保暖）' },
-                    { id: 'clo_3', label: '舒適好走的鞋' },
-                    { id: 'clo_4', label: '遮陽帽及太陽眼鏡' },
-                    { id: 'clo_5', label: '防曬乳與護唇膏' },
-                    { id: 'clo_6', label: '折疊雨傘或輕便雨衣' }
-                ]
-            },
-            {
-                title: '📱 電子用品',
-                items: [
-                    { id: 'ele_1', label: '手機及充電線' },
-                    { id: 'ele_2', label: '行動電源（務必放隨身行李！）' },
-                    { id: 'ele_3', label: '日本網卡 / eSIM / 漫遊開通' },
-                    { id: 'ele_4', label: '需要的轉接頭或多孔充電器' }
-                ]
-            },
-            {
-                title: '🩺 健康與隨身用品',
-                items: [
-                    { id: 'hea_1', label: '個人常備與慢性病處方藥品（隨身備一天份）' },
-                    { id: 'hea_2', label: '腸胃藥、感冒藥、止痛藥、暈車/暈船藥' },
-                    { id: 'hea_3', label: '防蚊用品' },
-                    { id: 'hea_4', label: '個人醫療用品' },
-                    { id: 'hea_5', label: '隨身水壺 / 筆（填寫入境卡用）' }
-                ]
-            }
-        ];
-
-        let checkedState = {};
-
-        function loadChecklistState() {
-            try {
-                const saved = localStorage.getItem('okinawa_checklist');
-                if (saved) checkedState = JSON.parse(saved);
-            } catch (e) { checkedState = {}; }
-        }
-
-        function toggleCheck(id) {
-            checkedState[id] = !checkedState[id];
-            try { localStorage.setItem('okinawa_checklist', JSON.stringify(checkedState)); } catch (e) {}
-            renderChecklist();
-        }
-
-        function renderChecklist() {
-            const container = document.getElementById('checklist-container');
-            let total = 0, done = 0;
-
-            container.innerHTML = checklistGroups.map(group => {
-                const itemsHtml = group.items.map(item => {
-                    total++;
-                    const isChecked = !!checkedState[item.id];
-                    if (isChecked) done++;
-                    return `
-                        <label onclick="toggleCheck('${item.id}')" class="flex items-center gap-3 py-2 border-b border-slate-100 last:border-none cursor-pointer select-none">
-                            <span class="w-5 h-5 rounded-md flex items-center justify-center border-2 transition-all shrink-0 ${isChecked ? 'bg-ocean-600 border-ocean-600 text-white' : 'border-slate-300 bg-white'}">
-                                ${isChecked ? '✓' : ''}
-                            </span>
-                            <span class="text-xs font-medium leading-snug ${isChecked ? 'check-done' : 'text-slate-700'}">${item.label}</span>
-                        </label>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
-                        <h3 class="text-sm font-bold text-slate-800 mb-2">${group.title}</h3>
-                        <div>${itemsHtml}</div>
-                    </div>
-                `;
-            }).join('');
-
-            const pct = total ? Math.round((done / total) * 100) : 0;
-            document.getElementById('checklist-progress-text').textContent = `${done} / ${total} (${pct}%)`;
-            document.getElementById('checklist-progress-bar').style.width = pct + '%';
-        }
-
-        let memoTimer = null;
-        function saveMemo() {
-            const val = document.getElementById('personal-memo').value;
-            try { localStorage.setItem('okinawa_memo', val); } catch (e) {}
-            const status = document.getElementById('memo-status');
-            status.classList.remove('opacity-0');
-            clearTimeout(memoTimer);
-            memoTimer = setTimeout(() => status.classList.add('opacity-0'), 1500);
-        }
-
-        // ==========================================
-        // 8. 頁面初始化
-        // ==========================================
         window.onload = function () {
+            // 還原字體大小設定（預設為大字模式）
+            let savedFont = 'large';
+            try { savedFont = localStorage.getItem('okinawa_font_size') || 'large'; } catch (e) {}
+            applyFontSize(savedFont, false);
+
             // 還原出發城市
             let savedCity = 'khh';
             try { savedCity = localStorage.getItem('okinawa_city') || 'khh'; } catch (e) {}
