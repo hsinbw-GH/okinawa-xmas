@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Honeywell 琳宏國際貿易｜沖繩快樂四日行前手冊</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Noto Sans TC 與 Inter 字體，提升手機中文閱讀舒適度 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        coral: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        /* 隱藏橫向捲軸但保留滑動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 分頁切換微動畫 */
+        .tab-panel {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 底部導覽列安全距離 */
+        .pb-safe {
+            padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+        }
+        .nav-safe {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        /* 勾選清單刪除線 */
+        .check-done {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 antialiased selection:bg-ocean-100">
+
+    <!-- 手機版置中主容器 -->
+    <div class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative flex flex-col">
+
+        <!-- 頂部主視覺 Header -->
+        <header class="bg-gradient-to-br from-ocean-800 via-ocean-700 to-cyan-600 text-white pt-5 pb-6 px-4 rounded-b-3xl shadow-md relative overflow-hidden">
+            <!-- 裝飾性光暈 -->
+            <div class="absolute -top-10 -right-10 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute bottom-0 -left-8 w-28 h-28 bg-cyan-300/20 rounded-full blur-xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex items-start justify-between gap-2">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-[11px] font-medium tracking-wide mb-2">
+                        <span>🎄</span>
+                        <span>2026/12/25(五) – 12/28(一)</span>
+                    </div>
+                    <h1 class="text-xl font-black tracking-tight leading-snug">
+                        沖繩快樂四日
+                    </h1>
+                    <p class="text-xs text-ocean-100 mt-0.5 font-medium">
+                        Honeywell 琳宏國際貿易｜電子行前手冊
+                    </p>
+                </div>
+                <!-- 右上角緊急聯絡快速鍵 -->
+                <button onclick="switchTab('emergency')" class="shrink-0 flex flex-col items-center justify-center bg-coral-500 hover:bg-coral-600 active:scale-95 transition-all text-white px-2.5 py-2 rounded-2xl shadow-lg border border-white/25">
+                    <span class="text-base leading-none">🆘</span>
+                    <span class="text-[10px] font-bold mt-1 leading-none">緊急聯絡</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 主要內容區 -->
+        <main class="flex-1 px-4 pt-4 pb-safe space-y-4">
+
+            <!-- ==========================================
+                 分頁 1：行前準備與行李清單（預設顯示）
+                 ========================================== -->
+            <section id="panel-prep" class="tab-panel space-y-4">
+
+                <!-- 日本入境準備與海關規定 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                        日本入境準備與海關規定
+                    </h2>
+                    <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 leading-relaxed">
+                        <li><strong class="text-slate-900">當天記得帶筆</strong>，方便填寫入境登報單及海關申報單。</li>
+                        <li>中華民國護照旅客赴日本短期觀光，通常適用 90 日免簽。</li>
+                        <li>護照效期至少須涵蓋完整旅程，<strong class="text-coral-600">建議保留 6 個月以上效期</strong>（不足 6 個月請務必提前洽詢承辦業務）。</li>
+                        <li>雙重國籍旅客進出台灣應使用同一本護照；持非中華民國護照者，請自行確認日本入境及返回台灣所需簽證。</li>
+                    </ul>
+                    <!-- 現鈔、菸酒與藥品海關規定 -->
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 space-y-2 text-xs text-slate-600 leading-relaxed">
+                        <p class="font-bold text-slate-800">📌 補充提醒｜現鈔／菸酒／藥品規定</p>
+                        <div>
+                            <strong class="text-ocean-800">🔸 現金攜帶限制：</strong>
+                            <p class="mt-0.5">出入台灣：新台幣上限 10 萬元、外幣上限等值美金 1 萬元、人民幣上限 2 萬元，超額須申報。（入境日本攜帶現鈔等值逾 100 萬日圓須向日本海關申報）</p>
+                        </div>
+                        <div>
+                            <strong class="text-ocean-800">🔸 酒類攜帶（台灣入境）：</strong>
+                            <p class="mt-0.5">年滿 18 歲旅客，每人可免稅攜帶 1 公升酒類（放託運行李請妥善防撞包裝）。</p>
+                        </div>
+                        <div>
+                            <strong class="text-ocean-800">🔸 藥品攜帶規定：</strong>
+                            <p class="mt-0.5">個人常備藥與處方藥請保留原包裝；特殊或大量液體用藥請備妥醫師證明（最多攜帶 2～6 個月用量）。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 穿著與隨身配件建議 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                        穿著與隨身配件建議
+                    </h2>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        沖繩十二月氣候微涼且海風較大，建議洋蔥式穿搭。<strong class="text-ocean-800">防風外套必備</strong>（防風、防短暫微雨兼早晚保暖）；建議攜帶折疊雨傘以備不時之需，海島紫外線仍有一定強度，可備妥遮陽帽、太陽眼鏡與護唇膏。
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">👕 薄長袖</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">🧥 防風外套</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">☂️ 折疊傘</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">🕶️ 遮陽帽/太陽眼鏡</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">🧴 防曬乳/護唇膏</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">👟 好走的鞋</span>
+                        <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-full">💧 隨身水壺</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">※ 實際天候以出發前日本氣象廳公告及導遊通知為準。</p>
+                </div>
+
+                <!-- 建議隨身攜帶清單（每日外出包快查） -->
+                <div class="bg-ocean-50/70 border border-ocean-200/70 rounded-2xl p-3.5 space-y-2">
+                    <p class="text-xs font-bold text-ocean-900">🎒 建議隨身攜帶清單（登機／每日外出包）</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="text-xs bg-white text-slate-700 px-2.5 py-1 rounded-full border border-ocean-100">🪪 個人旅遊證件</span>
+                        <span class="text-xs bg-white text-slate-700 px-2.5 py-1 rounded-full border border-ocean-100">💧 隨身水壺</span>
+                        <span class="text-xs bg-white text-slate-700 px-2.5 py-1 rounded-full border border-ocean-100">🧥 防風薄外套</span>
+                        <span class="text-xs bg-white text-slate-700 px-2.5 py-1 rounded-full border border-ocean-100">☂️ 折疊雨傘</span>
+                        <span class="text-xs bg-white text-slate-700 px-2.5 py-1 rounded-full border border-ocean-100">🧴 防曬乳</span>
+                        <span class="text-xs bg-white text-slate-700 px-2.5 py-1 rounded-full border border-ocean-100">💄 護唇膏</span>
+                        <span class="text-xs bg-white text-slate-700 px-2.5 py-1 rounded-full border border-ocean-100">💊 常備用藥</span>
+                    </div>
+                </div>
+
+                <!-- 行李進度總覽卡 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                                <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                                行李收好了嗎？
+                            </h2>
+                            <p class="text-[11px] text-slate-500 mt-0.5">勾選進度會自動儲存在您的手機中</p>
+                        </div>
+                        <span id="checklist-progress-text" class="text-sm font-black text-ocean-700">0 / 0</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-ocean-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- 動態清單容器 -->
+                <div id="checklist-container" class="space-y-3"></div>
+
+                <!-- 個人常備與處方藥品提醒 -->
+                <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5 text-xs text-amber-900 space-y-1.5 leading-relaxed">
+                    <p class="font-bold">💊 個人常備與處方藥品提醒</p>
+                    <p>• 建議備妥腸胃藥、感冒藥、止痛藥、暈車／暈船藥，並將「一天份」放隨身包備用。</p>
+                    <p>• <strong class="text-coral-700">若有慢性病、高血壓或糖尿病等病史的貴賓，切記隨身攜帶足量之個人日常處方用藥。</strong></p>
+                    <p>• 藥品請保留原包裝及標示；特殊處方藥、大量液體用藥或醫療器材請備妥醫師證明（最多攜帶 2～6 個月用量）並事先確認入境規定。</p>
+                </div>
+
+                <!-- 個人備忘錄 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-slate-800">📝 個人旅遊備忘錄</h3>
+                        <span id="memo-status" class="text-[11px] text-emerald-600 font-medium opacity-0 transition-opacity">已自動儲存 ✓</span>
+                    </div>
+                    <textarea id="personal-memo" rows="4" oninput="saveMemo()" placeholder="可在此記下想買的伴手禮、房號、集合備註或親友託買清單..." class="w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 leading-relaxed focus:outline-none focus:ring-2 focus:ring-ocean-500"></textarea>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 分頁 2：集合與航班
+                 ========================================== -->
+            <section id="panel-flight" class="tab-panel hidden space-y-4">
+
+                <!-- 高雄 / 台中出發切換器（僅顯示於航班分頁） -->
+                <div class="bg-white rounded-2xl p-1.5 shadow-sm border border-ocean-100 grid grid-cols-2 gap-1.5">
+                    <button id="btn-city-khh" onclick="selectCity('khh')" class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-ocean-700 text-white shadow-sm">
+                        ✈️ 高雄出發 (小港)
+                    </button>
+                    <button id="btn-city-rmq" onclick="selectCity('rmq')" class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-50">
+                        ✈️ 台中出發 (清泉崗)
+                    </button>
+                </div>
+
+                <!-- 集合資訊卡片 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                            集合資訊
+                        </h2>
+                        <span id="badge-city-name" class="text-xs font-bold px-2.5 py-1 rounded-full bg-ocean-50 text-ocean-700 border border-ocean-100">高雄出發</span>
+                    </div>
+
+                    <div class="bg-ocean-50/70 rounded-xl p-3.5 border border-ocean-100 space-y-2.5">
+                        <div class="flex items-center justify-between border-b border-ocean-100 pb-2">
+                            <span class="text-xs text-slate-500">集合日期</span>
+                            <span class="text-sm font-bold text-slate-800">2026/12/25 (五)</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-ocean-100 pb-2">
+                            <span class="text-xs text-slate-500">集合時間</span>
+                            <span id="meet-time" class="text-lg font-black text-coral-600">13:50</span>
+                        </div>
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-xs text-slate-500 shrink-0 mt-0.5">集合地點</span>
+                            <span id="meet-place" class="text-sm font-bold text-slate-800 text-right">高雄小港國際機場 / 華航航空櫃台</span>
+                        </div>
+                    </div>
+
+                    <!-- 一鍵撥號聯絡人 -->
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <a href="tel:08064906610" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 hover:bg-ocean-50 border border-slate-200/80 active:scale-[0.98] transition-all">
+                            <div class="w-9 h-9 rounded-full bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0 text-base">🚩</div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] text-slate-500">導遊｜真謝理沙</p>
+                                <p class="text-xs font-bold text-ocean-700 truncate">080-6490-6610</p>
+                            </div>
+                        </a>
+                        <a href="tel:0916608066" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 hover:bg-ocean-50 border border-slate-200/80 active:scale-[0.98] transition-all">
+                            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-base">💼</div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] text-slate-500">業務｜辛柏緯</p>
+                                <p class="text-xs font-bold text-ocean-700 truncate">0916-608-066</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3 text-xs text-amber-900 leading-relaxed">
+                        <strong>⚠️ 重要提醒：</strong>請攜帶有效護照，並依指定時間抵達集合地點。團體報到、行李託運及座位安排均需預留作業時間，請勿遲到。
+                    </div>
+                </div>
+
+                <!-- 航班與行李資訊卡片 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3.5">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                        航班時刻與行李規定
+                    </h2>
+
+                    <!-- 去程 -->
+                    <div class="rounded-xl border border-slate-200 overflow-hidden">
+                        <div class="bg-ocean-700 text-white px-3.5 py-1.5 flex items-center justify-between text-xs font-bold">
+                            <span>🛫 去程｜12/25 (五)</span>
+                            <span id="out-flight-no" class="bg-white/20 px-2 py-0.5 rounded-md">中華航空 CI132</span>
+                        </div>
+                        <div class="p-3.5 flex items-center justify-between bg-white">
+                            <div class="text-center">
+                                <p id="out-dep-time" class="text-xl font-black text-slate-800">15:50</p>
+                                <p id="out-dep-city" class="text-xs text-slate-500 font-medium mt-0.5">高雄 (KHH)</p>
+                            </div>
+                            <div class="flex-1 px-3 flex flex-col items-center">
+                                <span class="text-[10px] text-slate-400 mb-1">直飛</span>
+                                <div class="w-full flex items-center gap-1">
+                                    <div class="h-[2px] flex-1 bg-ocean-200"></div>
+                                    <span class="text-ocean-600 text-xs">✈️</span>
+                                    <div class="h-[2px] flex-1 bg-ocean-200"></div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <p id="out-arr-time" class="text-xl font-black text-ocean-700">18:30</p>
+                                <p class="text-xs text-slate-500 font-medium mt-0.5">那霸 (OKA)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 回程 -->
+                    <div class="rounded-xl border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-700 text-white px-3.5 py-1.5 flex items-center justify-between text-xs font-bold">
+                            <span>🛬 回程｜12/28 (一)</span>
+                            <span id="in-flight-no" class="bg-white/20 px-2 py-0.5 rounded-md">中華航空 CI133</span>
+                        </div>
+                        <div class="p-3.5 flex items-center justify-between bg-white">
+                            <div class="text-center">
+                                <p id="in-dep-time" class="text-xl font-black text-slate-800">19:30</p>
+                                <p class="text-xs text-slate-500 font-medium mt-0.5">那霸 (OKA)</p>
+                            </div>
+                            <div class="flex-1 px-3 flex flex-col items-center">
+                                <span class="text-[10px] text-slate-400 mb-1">直飛</span>
+                                <div class="w-full flex items-center gap-1">
+                                    <div class="h-[2px] flex-1 bg-slate-200"></div>
+                                    <span class="text-slate-500 text-xs">✈️</span>
+                                    <div class="h-[2px] flex-1 bg-slate-200"></div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <p id="in-arr-time" class="text-xl font-black text-ocean-700">20:25</p>
+                                <p id="in-arr-city" class="text-xs text-slate-500 font-medium mt-0.5">高雄 (KHH)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 行李規定 -->
+                    <div class="pt-1">
+                        <p class="text-xs font-bold text-slate-700 mb-2">🧳 行李與座位規定</p>
+                        <div class="grid grid-cols-2 gap-2 mb-2.5">
+                            <div class="bg-ocean-50/60 rounded-xl p-2.5 text-center border border-ocean-100">
+                                <p class="text-xs text-slate-500">免費託運行李</p>
+                                <p class="text-sm font-bold text-ocean-800 mt-0.5">1件 / 限23公斤</p>
+                            </div>
+                            <div class="bg-ocean-50/60 rounded-xl p-2.5 text-center border border-ocean-100">
+                                <p class="text-xs text-slate-500">手提隨身行李</p>
+                                <p class="text-sm font-bold text-ocean-800 mt-0.5">1件 / 限7公斤</p>
+                            </div>
+                        </div>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li><strong class="text-coral-600">行動電源不得放入託運行李</strong>，容量及數量依航空公司最新規定。</li>
+                            <li>機上座位由航空公司安排，團體旅客無法保證指定座位。</li>
+                            <li>航班時間及行李規定以航空公司當日公告為準。</li>
+                        </ul>
+                    </div>
+
+                    <!-- 飛航安全與打包分類指南（互動切換） -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <p class="text-xs font-bold text-slate-800">✈️ 飛航安全與行李打包指南</p>
+                            <span class="text-[10px] text-slate-400">點選切換分類</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl">
+                            <button id="bag-tab-carryon" onclick="switchBaggageTab('carryon')" class="py-1.5 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition-all">✅ 可隨身</button>
+                            <button id="bag-tab-checked" onclick="switchBaggageTab('checked')" class="py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 transition-all">💼 需託運</button>
+                            <button id="bag-tab-prohibited" onclick="switchBaggageTab('prohibited')" class="py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 transition-all">⛔ 禁止攜帶</button>
+                        </div>
+
+                        <!-- 可隨身 -->
+                        <div id="bag-panel-carryon" class="bg-emerald-50/60 border border-emerald-200/70 rounded-xl p-3 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <p><strong class="text-emerald-800">🔋 行動電源／鋰電池／相機與手機備用電池／筆電：</strong><span class="text-coral-600 font-bold">必須隨身攜帶，嚴禁託運</span>（電極請做好絕緣防短路）。單顆額定能量 ≤100Wh（100~160Wh 需經航空同意且限帶 2 顆）。</p>
+                            <p><strong class="text-emerald-800">🔥 普通打火機：</strong>每人限隨身攜帶 1 個（不可託運）。</p>
+                            <p><strong class="text-emerald-800">💧 隨身液體／膠狀物：</strong>單瓶容器容量 ≤100ml，裝於 1 公升（約 20×20cm）透明可重複密封夾鏈袋中，每人限 1 袋。</p>
+                            <p><strong class="text-emerald-800">💊 個人藥品：</strong>建議將「一天份」常備藥放隨身包備用；特殊或大量液體用藥請備妥醫師證明（最多攜帶 2～6 個月用量）。</p>
+                            <p><strong class="text-emerald-800">🪥 電動牙刷／刮鬍刀：</strong>電動牙刷（鋰電池或鎳氫電池皆可）須安裝於機身內並防誤啟動；拋棄式或電動刮鬍刀／除毛刀可帶（不可具穿刺或可拆卸刀片）。</p>
+                            <p><strong class="text-emerald-800">☂️ 摺疊雨傘／自拍棒腳架：</strong>摺疊傘可隨身或託運（長柄雨傘需託運）；自拍棒／腳架需收合長度 ≤60cm 且管徑 ≤1cm（部分安檢超過 25cm 即要求託運，建議直接託運最保險）。</p>
+                        </div>
+
+                        <!-- 需託運 -->
+                        <div id="bag-panel-checked" class="hidden bg-amber-50/60 border border-amber-200/70 rounded-xl p-3 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <p><strong class="text-amber-900">🧴 超過 100ml 液體／膠狀／噴霧：</strong>如洗髮精、化妝水、乳液、防曬噴霧等單瓶容器超過 100ml 者。</p>
+                            <p><strong class="text-amber-900">🔪 各式刀具與剪刀：</strong>修眉刀、美工刀、剪刀等（一般無銼刀之小型指甲剪通常可隨身，有疑慮建議託運）。</p>
+                            <p><strong class="text-amber-900">🧰 尖銳／長柄工具與長柄雨傘：</strong>螺絲起子、飛鏢、登山杖、長柄雨傘等。</p>
+                            <p><strong class="text-amber-900">🏏 大型運動器材：</strong>棒球棍、高爾夫球桿、釣竿等。</p>
+                            <p><strong class="text-amber-900">📸 超規自拍棒／腳架：</strong>管徑超過 1cm 或收合長度超過 60cm（或超過 25cm 有疑慮者）請一律放託運行李。</p>
+                        </div>
+
+                        <!-- 禁止攜帶 -->
+                        <div id="bag-panel-prohibited" class="hidden bg-coral-50/70 border border-coral-200/80 rounded-xl p-3 text-xs text-slate-700 space-y-2 leading-relaxed">
+                            <p><strong class="text-coral-700">🔥 藍光／藍焰／噴射型防風打火機、瓦斯罐：</strong>全面嚴禁隨身與託運（普通打火機每人限隨身 1 個，不可託運）。</p>
+                            <p><strong class="text-coral-700">🔋 鉛酸電池：</strong>常見於部分手持小電扇、充電式手電筒，穩定性低全面禁止攜帶。</p>
+                            <p><strong class="text-coral-700">🧳 不可拆卸電池之智慧型行李箱：</strong>鋰電池無法拆卸者，禁止託運也禁止手提。</p>
+                            <p><strong class="text-coral-700">🚬 電子菸與加熱菸：</strong>含主機、煙油及電池，<strong class="text-coral-600">台灣全面嚴格禁止攜帶入境</strong>，切勿於日本購買攜回。</p>
+                            <p><strong class="text-coral-700">🍖 肉類與肉製品：</strong>生肉、香腸、火腿、肉鬆、真空包肉品、含肉泡麵等，嚴禁攜帶入境日本或帶回台灣。</p>
+                            <p><strong class="text-coral-700">🌱 生鮮農產品：</strong>新鮮植物、蔬果、土壤及未經檢疫之動植物產製品。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 分頁 3：每日行程
+                 ========================================== -->
+            <section id="panel-itinerary" class="tab-panel hidden space-y-4">
+
+                <!-- 橫向天數篩選膠囊 -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button onclick="filterDay('all')" id="day-btn-all" class="day-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-ocean-700 text-white shadow-sm">全部四日</button>
+                    <button onclick="filterDay('1')" id="day-btn-1" class="day-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200">DAY 1</button>
+                    <button onclick="filterDay('2')" id="day-btn-2" class="day-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200">DAY 2</button>
+                    <button onclick="filterDay('3')" id="day-btn-3" class="day-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200">DAY 3</button>
+                    <button onclick="filterDay('4')" id="day-btn-4" class="day-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200">DAY 4</button>
+                </div>
+
+                <!-- DAY 1 -->
+                <article class="day-card bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden" data-day="1">
+                    <div class="bg-gradient-to-r from-ocean-700 to-ocean-600 text-white px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase opacity-90">DAY 1 ｜ 12/25 (五)</span>
+                            <h3 class="text-base font-bold mt-0.5">出發！抵達東方夏威夷沖繩</h3>
+                        </div>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-ocean-800 bg-ocean-50/70 p-2.5 rounded-xl">
+                            <span>高雄/台中機場</span><span>➔</span><span>那霸機場</span><span>➔</span><span>飯店</span><span>➔</span><span>自由夜訪那霸市區</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            自行登機，抵達沖繩那霸機場後由中文導遊接機並接續旅途服務。搭乘舒適班機抵達日本最南端、有「東方夏威夷」美稱的浪漫琉球群島——沖繩。晚上可自由漫步那霸市區，感受聖誕夜的異國氣氛！
+                        </p>
+                        <!-- 餐食與住宿 -->
+                        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
+                            <div class="bg-slate-50 rounded-lg p-2">
+                                <p class="text-[10px] text-slate-400">早餐</p>
+                                <p class="text-xs font-bold text-slate-700 mt-0.5">敬請自理</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-lg p-2">
+                                <p class="text-[10px] text-slate-400">午餐</p>
+                                <p class="text-xs font-bold text-slate-700 mt-0.5">敬請自理</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-lg p-2">
+                                <p class="text-[10px] text-slate-400">晚餐</p>
+                                <p class="text-xs font-bold text-slate-700 mt-0.5">機上輕食</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs bg-ocean-50/50 text-ocean-900 px-3 py-2 rounded-xl border border-ocean-100/70">
+                            <span>🏨</span><span><strong>住宿：</strong>那霸 RJ 飯店 (20m²)</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- DAY 2 -->
+                <article class="day-card bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden" data-day="2">
+                    <div class="bg-gradient-to-r from-cyan-700 to-ocean-600 text-white px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase opacity-90">DAY 2 ｜ 12/26 (六)</span>
+                            <h3 class="text-base font-bold mt-0.5">海洋奇景與美式海岸</h3>
+                        </div>
+                    </div>
+                    <div class="p-4 space-y-3.5">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-ocean-800 bg-ocean-50/70 p-2.5 rounded-xl">
+                            <span>美麗海水族館</span><span>➔</span><span>海豚表演</span><span>➔</span><span>古宇利大橋+海洋塔</span><span>➔</span><span>美國村</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="border-l-2 border-ocean-400 pl-3">
+                                <h4 class="text-sm font-bold text-slate-800">🐋 美麗海水族館 & 海豚表演</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    以巨型黑潮之海水槽及鯨鯊展示聞名，可近距離欣賞多樣海洋生態。海豚表演時間以館方當日公告為準；如因天候、交通或館方因素取消，恕不另行退費。
+                                </p>
+                            </div>
+                            <div class="border-l-2 border-ocean-400 pl-3">
+                                <h4 class="text-sm font-bold text-slate-800">🌉 古宇利大橋・海洋塔（贈送自動車）</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    跨越湛藍大海約 2 公里的人氣跨海大橋，通往擁有沖繩版亞當與夏娃神話（Uminai 與 Umiki）的古宇利島。
+                                    <span class="block text-[11px] text-slate-400 mt-1">※ 古宇利自動車為特別贈送項目，若遇停駛或維修日，則不再另外退費。</span>
+                                </p>
+                            </div>
+                            <div class="border-l-2 border-ocean-400 pl-3">
+                                <h4 class="text-sm font-bold text-slate-800">🎡 美國村</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    沖繩版美式懷舊街區，彩色矮房與海濱步道間藏著琳瑯滿目的美日雜貨與道地小食，是漫步拍照、感受異國氛圍的午後好去處。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
+                            <div class="bg-slate-50 rounded-lg p-2">
+                                <p class="text-[10px] text-slate-400">早餐</p>
+                                <p class="text-xs font-bold text-slate-700 mt-0.5">飯店內用</p>
+                            </div>
+                            <div class="bg-amber-50/70 rounded-lg p-2 border border-amber-100">
+                                <p class="text-[10px] text-amber-600 font-bold">午餐</p>
+                                <p class="text-xs font-bold text-slate-800 mt-0.5">百年古家 AGU 豬御膳</p>
+                            </div>
+                            <div class="bg-amber-50/70 rounded-lg p-2 border border-amber-100">
+                                <p class="text-[10px] text-amber-600 font-bold">晚餐</p>
+                                <p class="text-xs font-bold text-slate-800 mt-0.5">日式燒肉吃到飽</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs bg-ocean-50/50 text-ocean-900 px-3 py-2 rounded-xl border border-ocean-100/70">
+                            <span>🏨</span><span><strong>住宿：</strong>那霸 RJ 飯店 (20m²)</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- DAY 3 -->
+                <article class="day-card bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden" data-day="3">
+                    <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase opacity-90">DAY 3 ｜ 12/27 (日)</span>
+                            <h3 class="text-base font-bold mt-0.5">全日自由活動 ★贈單軌一日券</h3>
+                        </div>
+                    </div>
+                    <div class="p-4 space-y-3">
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            今天將時間留給自己！可善用贈送的<strong>單軌電車一日券</strong>，依興趣安排國際通購物、牧志市場美食、特色咖啡館、首里城或海邊散步，享受自在悠閒的沖繩步調。
+                        </p>
+                        <button onclick="switchTab('monorail')" class="w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 flex items-center justify-center gap-1.5 active:scale-[0.99] transition-all">
+                            <span>🚝</span><span>查看沖繩輕軌（單軌電車）路線圖 ➔</span>
+                        </button>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 space-y-1.5">
+                            <p class="text-xs font-bold text-slate-700">📌 自由活動貼心提醒</p>
+                            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4 leading-relaxed">
+                                <li>外出時請隨身攜帶飯店名片，或直接開啟本手冊「飯店」頁的司機大字卡。</li>
+                                <li>搭乘計程車或大眾交通工具前，先確認回程方式。</li>
+                                <li>注意防曬、補充水分並攜帶雨具；勿單獨前往危險海域或未開放區域。</li>
+                                <li>安排水上活動時，請確認業者資格、天候及保險。</li>
+                                <li>自由活動期間的交通與個人消費請自行負責。</li>
+                            </ul>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
+                            <div class="bg-slate-50 rounded-lg p-2">
+                                <p class="text-[10px] text-slate-400">早餐</p>
+                                <p class="text-xs font-bold text-slate-700 mt-0.5">飯店內用</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-lg p-2">
+                                <p class="text-[10px] text-slate-400">午餐</p>
+                                <p class="text-xs font-bold text-slate-700 mt-0.5">敬請自理</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-lg p-2">
+                                <p class="text-[10px] text-slate-400">晚餐</p>
+                                <p class="text-xs font-bold text-slate-700 mt-0.5">敬請自理</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs bg-ocean-50/50 text-ocean-900 px-3 py-2 rounded-xl border border-ocean-100/70">
+                            <span>🏨</span><span><strong>住宿：</strong>那霸 RJ 飯店 (20m²)</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- DAY 4 -->
+                <article class="day-card bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden" data-day="4">
+                    <div class="bg-gradient-to-r from-amber-600 to-orange-500 text-white px-4 py-3 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold tracking-wider uppercase opacity-90">DAY 4 ｜ 12/28 (一)</span>
+                            <h3 class="text-base font-bold mt-0.5">琉球信仰、奇洞與海景返程</h3>
+                        </div>
+                    </div>
+                    <div class="p-4 space-y-3.5">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-amber-900 bg-amber-50 p-2.5 rounded-xl">
+                            <span>波之上神宮</span><span>➔</span><span>玉泉洞王國村+大鼓隊</span><span>➔</span><span>瀨長島</span><span>➔</span><span>沖繩/台灣</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="border-l-2 border-amber-400 pl-3">
+                                <h4 class="text-sm font-bold text-slate-800">⛩️ 波之上神宮</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    矗立珊瑚礁岩之上、俯瞰那霸港的琉球八神社之一，為國土守護神信仰中心與琉球人祈願納福的心靈原點。
+                                </p>
+                            </div>
+                            <div class="border-l-2 border-amber-400 pl-3">
+                                <h4 class="text-sm font-bold text-slate-800">🥁 玉泉洞王國村＋傳統大鼓隊表演</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    探索東南亞最大鐘乳石洞（95 萬支天然石筍），走訪重現琉球城下町的王國村（製陶、玻璃、製酒、黑糖、織染與熱帶果樹園），並觀賞震撼人心的真人「傳統大鼓隊」豐年祭舞。
+                                </p>
+                            </div>
+                            <div class="border-l-2 border-amber-400 pl-3">
+                                <h4 class="text-sm font-bold text-slate-800">🌅 瀨長島 Umikaji Terrace</h4>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                    距那霸機場僅十多分鐘車程的純白階梯式海景商場，背山面海、坐擁無敵海景與飛機起降畫面，匯集沖繩人氣塔可飯、幸福鬆餅與在地選物店。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
+                            <div class="bg-slate-50 rounded-lg p-2">
+                                <p class="text-[10px] text-slate-400">早餐</p>
+                                <p class="text-xs font-bold text-slate-700 mt-0.5">飯店內用</p>
+                            </div>
+                            <div class="bg-amber-50/70 rounded-lg p-2 border border-amber-100">
+                                <p class="text-[10px] text-amber-600 font-bold">午餐</p>
+                                <p class="text-xs font-bold text-slate-800 mt-0.5">王國村自助餐</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-lg p-2">
+                                <p class="text-[10px] text-slate-400">晚餐</p>
+                                <p class="text-xs font-bold text-slate-700 mt-0.5">機上輕食</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs bg-amber-50/70 text-amber-900 px-3 py-2 rounded-xl border border-amber-200/60">
+                            <span>🏠</span><span><strong>住宿：</strong>溫暖的家</span>
+                        </div>
+                    </div>
+                </article>
+
+                <p class="text-[11px] text-slate-400 text-center px-2 pb-2 leading-relaxed">
+                    ※ 行程內容導遊將視現場天候、交通、營業時間與人潮狀況適時調整前後順序，以利時間掌控及行程順暢，景點皆會安排走完。
+                </p>
+            </section>
+
+            <!-- ==========================================
+                 分頁 3：飯店、周遭地圖與旅遊百科
+                 ========================================== -->
+            <section id="panel-hotel" class="tab-panel hidden space-y-4">
+
+                <!-- 住宿資訊主卡 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                            那霸三晚連泊｜住宿資訊
+                        </h2>
+                        <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full border border-emerald-200">免換飯店</span>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 space-y-2">
+                        <p class="text-base font-black text-slate-800">那霸 RJ 飯店 (RJ Hotel Naha)</p>
+                        <p class="text-xs text-slate-500">房型面積：約 20m²｜三晚連泊免搬行李</p>
+                        <div class="pt-1 space-y-1.5 text-xs">
+                            <p class="flex items-start gap-2">
+                                <span class="shrink-0">📍</span>
+                                <span class="font-medium text-slate-700">〒900-0016 沖縄県那覇市前島3-10-21</span>
+                            </p>
+                            <p class="flex items-center gap-2">
+                                <span class="shrink-0">📞</span>
+                                <a href="tel:+819886610111" class="font-bold text-ocean-700 underline">+81 98-866-10111</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 實用功能按鈕列 -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="openTaxiModal()" class="py-2.5 px-2 rounded-xl bg-ocean-700 hover:bg-ocean-800 text-white text-xs font-bold shadow-sm active:scale-95 transition-all flex flex-col items-center gap-1">
+                            <span class="text-base">🚕</span>
+                            <span>給司機看</span>
+                        </button>
+                        <button onclick="copyHotelAddress()" class="py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold active:scale-95 transition-all flex flex-col items-center gap-1">
+                            <span class="text-base">📋</span>
+                            <span>複製地址</span>
+                        </button>
+                        <a href="https://www.google.com/maps/search/?api=1&query=RJ+Hotel+Naha+沖縄県那覇市前島3-10-21" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold active:scale-95 transition-all flex flex-col items-center gap-1">
+                            <span class="text-base">🗺️</span>
+                            <span>地圖導航</span>
+                        </a>
+                    </div>
+
+                    <!-- 飯店備品說明 -->
+                    <div class="bg-ocean-50/60 rounded-xl p-3 border border-ocean-100 space-y-1">
+                        <p class="text-xs font-bold text-ocean-800">🧴 飯店備品說明</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            全程飯店均備有<strong class="text-slate-800">牙膏、牙刷、吹風機、洗髮精、沐浴乳、大浴巾及一次性室內拖鞋</strong>。若個人有特定使用習慣或基於環保考量，亦可自行攜帶個人洗沐用品。
+                        </p>
+                    </div>
+
+                    <div class="pt-1">
+                        <p class="text-xs font-bold text-slate-700 mb-1.5">住宿貼心提醒</p>
+                        <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li>日本飯店房間通常較為精巧，請妥善整理行李。</li>
+                            <li>大多數房型為兩張單人床，大床房僅能提出需求，無法保證。</li>
+                            <li>三人房可能使用沙發床、折疊床或行軍床。</li>
+                            <li>連續住宿期間的房務清掃方式依飯店公告為準。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 飯店周遭生活機能地圖 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                            飯店周遭生活機能圖
+                        </h2>
+                        <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">24H超商超市林立</span>
+                    </div>
+
+                    <!-- 高解析向量示意地圖（依照提供地圖還原） -->
+                    <div class="rounded-xl overflow-hidden border border-slate-200 bg-sky-50/40">
+                        <svg viewBox="0 0 420 330" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 背景與街區底色 -->
+                            <rect width="420" height="330" fill="#eef4f9"/>
+                            <!-- 綠地公園 -->
+                            <polygon points="255,215 315,215 315,270 250,270" fill="#d1fae5" rx="6"/>
+                            <text x="283" y="247" font-size="9" fill="#047857" text-anchor="middle" font-weight="bold">綠ヶ丘公園</text>
+                            <!-- 河流 / 久茂地川 -->
+                            <path d="M 155,330 Q 210,210 270,150 T 420,115" fill="none" stroke="#93c5fd" stroke-width="10" stroke-linecap="round"/>
+                            <path d="M 0,40 L 265,155" fill="none" stroke="#bae6fd" stroke-width="7"/>
+                            <!-- 主要道路網 -->
+                            <path d="M 18,330 L 165,0" fill="none" stroke="#cbd5e1" stroke-width="6"/>
+                            <path d="M 110,330 L 255,0" fill="none" stroke="#e2e8f0" stroke-width="4"/>
+                            <path d="M 0,130 L 420,250" fill="none" stroke="#e2e8f0" stroke-width="4"/>
+                            <path d="M 270,150 L 345,315" fill="none" stroke="#e2e8f0" stroke-width="5"/>
+                            <!-- 單軌電車線 -->
+                            <path d="M 162,330 Q 218,212 275,155 T 420,122" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4,3"/>
+                            <!-- 58號公路標誌 -->
+                            <circle cx="132" cy="182" r="9" fill="#3b82f6"/>
+                            <text x="132" y="185" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">58</text>
+
+                            <!-- 步行虛線箭頭：RJ飯店 -> 美榮橋站 -->
+                            <defs>
+                                <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                                </marker>
+                                <marker id="arrow-navy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+                                </marker>
+                            </defs>
+                            <line x1="165" y1="54" x2="265" y2="132" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-blue)"/>
+                            <!-- 步行虛線箭頭：美榮橋站 -> 國際通 -->
+                            <line x1="274" y1="162" x2="335" y2="296" stroke="#1e3a8a" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-navy)"/>
+
+                            <!-- 1. RJ 飯店（紅色起點） -->
+                            <g transform="translate(160, 42)">
+                                <circle cx="0" cy="0" r="10" fill="#dc2626" stroke="#ffffff" stroke-width="2.5"/>
+                                <text x="0" y="3.5" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold">宿</text>
+                                <rect x="14" y="-12" width="128" height="22" rx="6" fill="#dc2626"/>
+                                <text x="78" y="3" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold">RJ飯店 那霸 (起點)</text>
+                            </g>
+
+                            <!-- 2. MaxValu 松山店（橘色 24H 超市） -->
+                            <g transform="translate(138, 76)">
+                                <circle cx="0" cy="0" r="8.5" fill="#f97316" stroke="#ffffff" stroke-width="2"/>
+                                <text x="0" y="3" font-size="8" fill="#fff" text-anchor="middle" font-weight="bold">買</text>
+                                <rect x="-98" y="10" width="112" height="28" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="1.2"/>
+                                <text x="-42" y="22" font-size="9.5" fill="#c2410c" text-anchor="middle" font-weight="bold">MaxValu 松山店</text>
+                                <text x="-42" y="33" font-size="8.5" fill="#ea580c" text-anchor="middle">(24H超市・步行1分)</text>
+                            </g>
+
+                            <!-- 3. 全家 那霸若松店（綠色） -->
+                            <g transform="translate(215, 86)">
+                                <circle cx="0" cy="0" r="8" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+                                <text x="0" y="3" font-size="8" fill="#fff" text-anchor="middle" font-weight="bold">全</text>
+                                <rect x="12" y="-13" width="96" height="26" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+                                <text x="60" y="-2" font-size="9" fill="#15803d" text-anchor="middle" font-weight="bold">全家 那霸若松店</text>
+                                <text x="60" y="9" font-size="8.5" fill="#16a34a" text-anchor="middle">(步行2分)</text>
+                            </g>
+
+                            <!-- 4. 7-Eleven 里士滿飯店店（綠色） -->
+                            <g transform="translate(154, 138)">
+                                <circle cx="0" cy="0" r="8" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+                                <text x="0" y="3" font-size="8" fill="#fff" text-anchor="middle" font-weight="bold">7</text>
+                                <rect x="-12" y="11" width="114" height="26" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+                                <text x="45" y="22" font-size="9" fill="#15803d" text-anchor="middle" font-weight="bold">7-Eleven 里士滿店</text>
+                                <text x="45" y="33" font-size="8.5" fill="#16a34a" text-anchor="middle">(步行3分)</text>
+                            </g>
+
+                            <!-- 5. 全家 松山中央店（綠色） -->
+                            <g transform="translate(68, 152)">
+                                <circle cx="0" cy="0" r="8" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+                                <text x="0" y="3" font-size="8" fill="#fff" text-anchor="middle" font-weight="bold">全</text>
+                                <rect x="-56" y="11" width="96" height="26" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+                                <text x="-8" y="22" font-size="9" fill="#15803d" text-anchor="middle" font-weight="bold">全家 松山中央店</text>
+                                <text x="-8" y="33" font-size="8.5" fill="#16a34a" text-anchor="middle">(步行4分)</text>
+                            </g>
+
+                            <!-- 6. 7-Eleven 那霸前島店（綠色） -->
+                            <g transform="translate(306, 136)">
+                                <circle cx="0" cy="0" r="8" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+                                <text x="0" y="3" font-size="8" fill="#fff" text-anchor="middle" font-weight="bold">7</text>
+                                <rect x="-8" y="10" width="102" height="26" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+                                <text x="43" y="21" font-size="9" fill="#15803d" text-anchor="middle" font-weight="bold">7-Eleven 前島店</text>
+                                <text x="43" y="32" font-size="8.5" fill="#16a34a" text-anchor="middle">(步行5分)</text>
+                            </g>
+
+                            <!-- 往 美榮橋站 標籤 -->
+                            <rect x="242" y="104" width="128" height="20" rx="10" fill="#2563eb"/>
+                            <text x="306" y="117" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="bold">往 美榮橋站 (步行約6分)</text>
+                            <!-- 美榮橋站點 -->
+                            <rect x="255" y="142" width="44" height="18" rx="4" fill="#1e293b"/>
+                            <text x="277" y="154" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">美榮橋站</text>
+
+                            <!-- 往 國際通 標籤 -->
+                            <rect x="282" y="222" width="128" height="20" rx="10" fill="#1e3a8a"/>
+                            <text x="346" y="235" font-size="9.5" fill="#ffffff" text-anchor="middle" font-weight="bold">往 國際通 (步行約15分)</text>
+                            <!-- 一蘭 / 國際通終點 -->
+                            <circle cx="340" cy="306" r="7" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+                            <text x="278" y="310" font-size="9.5" fill="#be185d" text-anchor="middle" font-weight="bold">國際通 / 一蘭拉麵</text>
+
+                            <!-- 左下角圖例 -->
+                            <g transform="translate(10, 250)">
+                                <rect width="142" height="70" rx="8" fill="#ffffff" fill-opacity="0.94" stroke="#cbd5e1" stroke-width="1"/>
+                                <circle cx="13" cy="14" r="4.5" fill="#dc2626"/>
+                                <text x="23" y="17.5" font-size="9" fill="#334155" font-weight="bold">RJ飯店（起點）</text>
+                                <circle cx="13" cy="30" r="4.5" fill="#f97316"/>
+                                <text x="23" y="33.5" font-size="9" fill="#334155" font-weight="bold">24H 超級市場</text>
+                                <circle cx="13" cy="46" r="4.5" fill="#16a34a"/>
+                                <text x="23" y="49.5" font-size="9" fill="#334155" font-weight="bold">24H 便利商店</text>
+                                <line x1="8" y1="60" x2="19" y2="60" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2"/>
+                                <text x="23" y="63.5" font-size="9" fill="#334155" font-weight="bold">虛線箭頭：步行方向</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- 周邊快速一鍵導航清單 -->
+                    <div class="grid grid-cols-1 gap-2">
+                        <a href="https://www.google.com/maps/search/?api=1&query=MaxValu+松山店+沖縄県那覇市" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-2.5 rounded-xl bg-orange-50/70 border border-orange-200/70 active:scale-[0.99] transition-all">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-orange-500 text-white text-xs font-bold flex items-center justify-center">買</span>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">MaxValu 松山店（24H超市）</p>
+                                    <p class="text-[11px] text-orange-700 font-medium">步行約 1 分鐘・採買伴手禮宵夜首選</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold text-orange-600">導航 ➔</span>
+                        </a>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="https://www.google.com/maps/search/?api=1&query=FamilyMart+那覇若松店" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70 active:scale-[0.98] transition-all">
+                                <p class="text-xs font-bold text-slate-800">🏪 全家 那霸若松店</p>
+                                <p class="text-[11px] text-emerald-700 mt-0.5">24H・步行約 2 分</p>
+                            </a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=7-Eleven+那覇リッチモンドホテル店" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70 active:scale-[0.98] transition-all">
+                                <p class="text-xs font-bold text-slate-800">🏪 7-11 里士滿店</p>
+                                <p class="text-[11px] text-emerald-700 mt-0.5">24H・步行約 3 分</p>
+                            </a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=FamilyMart+松山中央店+那覇" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70 active:scale-[0.98] transition-all">
+                                <p class="text-xs font-bold text-slate-800">🏪 全家 松山中央店</p>
+                                <p class="text-[11px] text-emerald-700 mt-0.5">24H・步行約 4 分</p>
+                            </a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=7-Eleven+那覇前島店" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70 active:scale-[0.98] transition-all">
+                                <p class="text-xs font-bold text-slate-800">🏪 7-11 那霸前島店</p>
+                                <p class="text-[11px] text-emerald-700 mt-0.5">24H・步行約 5 分</p>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="https://www.google.com/maps/search/?api=1&query=美栄橋駅+那覇" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-ocean-50/80 border border-ocean-200/80 active:scale-[0.98] transition-all">
+                                <p class="text-xs font-bold text-ocean-900">🚝 單軌 美榮橋站</p>
+                                <p class="text-[11px] text-ocean-700 mt-0.5">步行約 6 分鐘</p>
+                            </a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=国際通り+那覇" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-indigo-50/80 border border-indigo-200/80 active:scale-[0.98] transition-all">
+                                <p class="text-xs font-bold text-indigo-900">🛍️ 那霸 國際通</p>
+                                <p class="text-[11px] text-indigo-700 mt-0.5">步行約 15 分鐘</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 沖繩旅遊小百科 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                        沖繩旅遊小百科
+                    </h2>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-bold text-ocean-700 mb-1">🕒 時差</p>
+                            <p class="text-xs text-slate-600 leading-relaxed">日本比台灣<strong>快 1 小時</strong>（台灣 12:00 ＝ 日本 13:00）。</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-bold text-ocean-700 mb-1">🔌 電壓與電器</p>
+                            <p class="text-xs text-slate-600 leading-relaxed">日本為 100V（台灣 110V），雙平腳插頭相同；手機／相機充電器多支援 100V～240V 可通用。<span class="text-coral-600 font-medium">高耗電吹風機、整髮夾等無變壓功能電器請注意電壓標示。</span></p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-bold text-ocean-700 mb-1">💴 外幣與支付</p>
+                            <p class="text-xs text-slate-600 leading-relaxed">日圓 (JPY) 建議出發前於台灣銀行或外幣 ATM 兌換完畢；當地多數店家支援信用卡、Apple Pay 及行動支付。</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-bold text-ocean-700 mb-1">🗣️ 語言</p>
+                            <p class="text-xs text-slate-600 leading-relaxed">以日語為主，觀光區可用簡單英語、中文或漢字協助溝通。</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-bold text-ocean-700 mb-1">📶 通訊上網</p>
+                            <p class="text-xs text-slate-600 leading-relaxed">可依需求準備日本網卡、eSIM 或開通電信國際漫遊。</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-bold text-ocean-700 mb-1">🛍️ 購物免稅</p>
+                            <p class="text-xs text-slate-600 leading-relaxed">請保留購物單據；免稅（須出示護照正本）與退換貨依各店公告。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 分頁 5：沖繩輕軌（單軌電車 Yui Rail）路線圖
+                 ========================================== -->
+            <section id="panel-monorail" class="tab-panel hidden space-y-4">
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                                <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                                沖繩輕軌 Yui Rail 路線圖
+                            </h2>
+                            <p class="text-[11px] text-slate-500 mt-0.5">那霸機場 ⇄ てだこ浦西（共 19 站）</p>
+                        </div>
+                        <span class="text-[11px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200">DAY 3 贈一日券</span>
+                    </div>
+
+                    <!-- 飯店最近站提示 -->
+                    <div class="bg-gradient-to-r from-ocean-50 to-cyan-50 border border-ocean-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs font-black text-ocean-900">🏨 飯店最近站：08 美榮橋站</p>
+                            <p class="text-[11px] text-ocean-700 mt-0.5">從 RJ 飯店步行約 6 分鐘｜一日券 24 小時無限次搭乘</p>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=美栄橋駅+那覇" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-ocean-700 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">去車站</a>
+                    </div>
+
+                    <!-- 篩選按鈕 -->
+                    <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                        <button id="rail-filter-all" onclick="renderMonorail('all')" class="py-1.5 rounded-lg text-xs font-bold bg-white text-ocean-800 shadow-sm transition-all">全部 19 站</button>
+                        <button id="rail-filter-hot" onclick="renderMonorail('hot')" class="py-1.5 rounded-lg text-xs font-bold text-slate-600 transition-all">⭐ 只看必去熱門站</button>
+                    </div>
+
+                    <!-- 路線時間軸容器（由 JS 渲染） -->
+                    <div id="monorail-list" class="relative pl-4 pt-1 space-y-2.5"></div>
+                </div>
+
+                <!-- 一日券使用小提醒 -->
+                <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-3.5 text-xs text-amber-900 space-y-1.5 leading-relaxed">
+                    <p class="font-bold">🎫 單軌電車一日券小撇步</p>
+                    <p>• 一日券採「<strong>刷進站起算 24 小時</strong>」制（非當日午夜截止），進出站請掃描票面 QR Code。</p>
+                    <p>• 從美榮橋站往國際通（縣廳前站／牧志站）只需 1 站（約 2 分鐘）；往新都心（歌町站）約 4 分鐘。</p>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 分頁 5：日幣匯率換算器
+                 ========================================== -->
+            <section id="panel-currency" class="tab-panel hidden space-y-4">
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                            日幣 ⇄ 台幣 匯率換算
+                        </h2>
+                        <button id="btn-fetch-rate" onclick="fetchLiveRate()" class="text-[11px] font-bold text-ocean-700 bg-ocean-50 hover:bg-ocean-100 px-2.5 py-1 rounded-full border border-ocean-200 active:scale-95 transition-all">
+                            🔄 更新即時匯率
+                        </button>
+                    </div>
+
+                    <!-- 匯率微調列 -->
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 flex items-center justify-between gap-2">
+                        <div class="text-xs">
+                            <p class="font-bold text-slate-700">目前套用匯率</p>
+                            <p id="rate-status" class="text-[11px] text-slate-400">可依換匯成本自行微調</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-bold text-slate-500">1 JPY =</span>
+                            <input id="input-rate" type="number" step="0.001" value="0.215" oninput="onRateChange()" class="w-20 text-right font-black text-sm text-ocean-800 bg-white border border-ocean-200 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-ocean-500">
+                            <span class="text-xs font-bold text-slate-500">TWD</span>
+                        </div>
+                    </div>
+
+                    <!-- 雙向輸入框 -->
+                    <div class="space-y-2.5">
+                        <!-- 日幣 -->
+                        <div class="bg-ocean-50/60 border-2 border-ocean-200 rounded-2xl p-3.5">
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="input-jpy" class="text-xs font-bold text-ocean-800">🇯🇵 日幣金額 (JPY)</label>
+                                <button onclick="clearCurrency()" class="text-[11px] font-bold text-slate-400 hover:text-coral-600">歸零 ✕</button>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl font-black text-ocean-700">¥</span>
+                                <input id="input-jpy" type="number" inputmode="decimal" placeholder="輸入日幣金額" oninput="convertFromJPY()" class="w-full bg-transparent text-2xl font-black text-slate-900 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- 台幣 -->
+                        <div class="bg-emerald-50/60 border-2 border-emerald-200 rounded-2xl p-3.5">
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="input-twd" class="text-xs font-bold text-emerald-800">🇹🇼 約合台幣 (TWD)</label>
+                                <span id="taxfree-hint" class="text-[11px] font-bold text-emerald-700"></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl font-black text-emerald-700">NT$</span>
+                                <input id="input-twd" type="number" inputmode="decimal" placeholder="輸入台幣金額" oninput="convertFromTWD()" class="w-full bg-transparent text-2xl font-black text-slate-900 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 快速累加按鈕 -->
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-500 mb-2">快速累加日幣金額：</p>
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <button onclick="addJPY(100)" class="py-2 rounded-xl bg-slate-100 hover:bg-ocean-100 text-xs font-bold text-slate-700 active:scale-95 transition-all">+100</button>
+                            <button onclick="addJPY(500)" class="py-2 rounded-xl bg-slate-100 hover:bg-ocean-100 text-xs font-bold text-slate-700 active:scale-95 transition-all">+500</button>
+                            <button onclick="addJPY(1000)" class="py-2 rounded-xl bg-slate-100 hover:bg-ocean-100 text-xs font-bold text-slate-700 active:scale-95 transition-all">+1千</button>
+                            <button onclick="addJPY(5000)" class="py-2 rounded-xl bg-slate-100 hover:bg-ocean-100 text-xs font-bold text-slate-700 active:scale-95 transition-all">+5千</button>
+                            <button onclick="addJPY(10000)" class="py-2 rounded-xl bg-slate-100 hover:bg-ocean-100 text-xs font-bold text-slate-700 active:scale-95 transition-all">+1萬</button>
+                        </div>
+                    </div>
+
+                    <!-- 10% 免稅試算開關 -->
+                    <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-amber-900">🛍️ 藥妝／百貨 10% 免稅試算</p>
+                            <p class="text-[11px] text-amber-700">單店含稅滿 ¥5,500（未稅 ¥5,000）可享免稅</p>
+                        </div>
+                        <button id="btn-taxfree" onclick="toggleTaxFree()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-amber-800 border border-amber-300 shadow-sm active:scale-95 transition-all">
+                            未開啟
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 常用金額速查表 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                    <h3 class="text-sm font-bold text-slate-800">📊 常用日幣速查表</h3>
+                    <div id="quick-rate-table" class="grid grid-cols-2 gap-2 text-xs"></div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 分頁 7：緊急聯絡與重要提醒（由右上角 🆘 進入）
+                 ========================================== -->
+            <section id="panel-emergency" class="tab-panel hidden space-y-4">
+
+                <!-- 緊急聯絡電話卡片 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-coral-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold text-coral-700 flex items-center gap-2">
+                            <span class="w-1.5 h-5 bg-coral-600 rounded-full"></span>
+                            緊急聯絡電話（點擊直撥）
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a href="tel:110" class="p-3 rounded-xl bg-coral-50 border border-coral-200 text-center active:scale-95 transition-all">
+                            <p class="text-xs font-bold text-coral-700">🚓 日本警察</p>
+                            <p class="text-xl font-black text-coral-600 mt-0.5">110</p>
+                        </a>
+                        <a href="tel:119" class="p-3 rounded-xl bg-coral-50 border border-coral-200 text-center active:scale-95 transition-all">
+                            <p class="text-xs font-bold text-coral-700">🚑 消防 / 救護車</p>
+                            <p class="text-xl font-black text-coral-600 mt-0.5">119</p>
+                        </a>
+                    </div>
+
+                    <div class="space-y-2">
+                        <a href="tel:08064906610" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 active:scale-[0.99] transition-all">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">🚩 導遊｜真謝理沙</p>
+                                <p class="text-xs text-ocean-700 font-bold mt-0.5">080-6490-6610</p>
+                            </div>
+                            <span class="bg-ocean-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">撥打</span>
+                        </a>
+                        <a href="tel:0916608066" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 active:scale-[0.99] transition-all">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">💼 承辦業務｜辛柏緯</p>
+                                <p class="text-xs text-ocean-700 font-bold mt-0.5">0916-608-066</p>
+                            </div>
+                            <span class="bg-ocean-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">撥打</span>
+                        </a>
+                        <a href="tel:+886800085095" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 active:scale-[0.99] transition-all">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">🌐 外交部緊急聯絡中心</p>
+                                <p class="text-xs text-ocean-700 font-bold mt-0.5">+886-800-085-095</p>
+                            </div>
+                            <span class="bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">撥打</span>
+                        </a>
+                        <a href="tel:00101080008850885" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 active:scale-[0.99] transition-all">
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">📞 日本境內免付費急難專線</p>
+                                <p class="text-xs text-ocean-700 font-bold mt-0.5">001-010-800-0885-0885</p>
+                            </div>
+                            <span class="bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">撥打</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 安心旅行重要提醒 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                    <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-1.5 h-5 bg-ocean-600 rounded-full"></span>
+                        安心旅行｜團體規範與提醒
+                    </h2>
+                    <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 leading-relaxed">
+                        <li>航班、景點與飯店可能因交通、氣候或突發狀況調整。</li>
+                        <li>團體行程原則上須團進團出（自由活動日除外）。</li>
+                        <li>個人因故未參加行程，視同自動放棄，相關費用恕不退還。</li>
+                        <li>特殊餐食、行動不便或其他需求，須提前告知服務人員。</li>
+                        <li>年滿 70 歲以上或行動不便旅客，應有家人或親友同行。</li>
+                        <li>行李超重、私人交通、洗衣、電話及個人消費不包含於團費。</li>
+                        <li>海豚表演、戶外景點及海岸活動可能受天候影響。</li>
+                        <li><strong class="text-slate-800">文化與在地風俗：</strong>體驗不同國家的生活習慣與文化風俗，是旅行拓展視野的美好方式，彼此相互尊重，享受在地琉球風情。</li>
+                    </ul>
+                </div>
+
+                <!-- 山富旅遊服務據點 -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+                    <h3 class="text-sm font-bold text-slate-800">🏢 山富旅遊 Richmond Tours 服務據點</h3>
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600">
+                        <p>台北總公司 (02) 449-3535</p>
+                        <p>高雄分公司 (07) 974-3398</p>
+                        <p>台中分公司 (04) 2322-4032</p>
+                        <p>台南分公司 (06) 222-0101</p>
+                        <p>中和分公司 (02) 8242-1116</p>
+                        <p>林口分公司 (02) 7756-6435</p>
+                        <p>中壢分公司 (03) 422-7070</p>
+                        <p>新竹分公司 (03) 524-0318</p>
+                        <p>中彰分公司 (04) 706-0092</p>
+                        <p>嘉義分公司 (05) 320-2035</p>
+                        <p>宜蘭分公司 (03) 931-0428</p>
+                        <p>service@richmond.com.tw</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 底部固定 App 導覽列 -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] z-40 nav-safe">
+            <div class="grid grid-cols-6 py-1.5 px-1">
+                <button onclick="switchTab('prep')" id="nav-prep" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-ocean-700 bg-ocean-50/80">
+                    <span class="text-lg leading-none">📋</span>
+                    <span class="text-[10px] font-bold mt-1">行前清單</span>
+                </button>
+                <button onclick="switchTab('flight')" id="nav-flight" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400">
+                    <span class="text-lg leading-none">✈️</span>
+                    <span class="text-[10px] font-bold mt-1">航班</span>
+                </button>
+                <button onclick="switchTab('itinerary')" id="nav-itinerary" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400">
+                    <span class="text-lg leading-none">🗓️</span>
+                    <span class="text-[10px] font-bold mt-1">行程</span>
+                </button>
+                <button onclick="switchTab('hotel')" id="nav-hotel" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400">
+                    <span class="text-lg leading-none">🏨</span>
+                    <span class="text-[10px] font-bold mt-1">飯店</span>
+                </button>
+                <button onclick="switchTab('monorail')" id="nav-monorail" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400">
+                    <span class="text-lg leading-none">🚝</span>
+                    <span class="text-[10px] font-bold mt-1">輕軌</span>
+                </button>
+                <button onclick="switchTab('currency')" id="nav-currency" class="nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-400">
+                    <span class="text-lg leading-none">💴</span>
+                    <span class="text-[10px] font-bold mt-1">匯率</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- 給日本計程車司機看的大字體彈窗 -->
+        <div id="taxi-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeTaxiModal()">
+            <div class="bg-white w-full max-w-sm rounded-3xl p-6 text-center space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+                <p class="text-xs font-bold text-ocean-700 bg-ocean-50 inline-block px-3 py-1 rounded-full">運転手さんへ（給司機看）</p>
+                <p class="text-sm font-bold text-slate-500">ここへお願いします（請載我到這裡）</p>
+                <div class="bg-slate-50 border-2 border-ocean-200 rounded-2xl p-4 space-y-2">
+                    <p class="text-2xl font-black text-slate-900 leading-snug">RJホテル 沖縄 那覇</p>
+                    <p class="text-lg font-bold text-ocean-800 leading-snug">〒900-0016<br>沖縄県那覇市前島 3-10-21</p>
+                    <p class="text-sm font-bold text-slate-600 pt-1">TEL: 098-866-10111</p>
+                </div>
+                <button onclick="closeTaxiModal()" class="w-full py-3 rounded-xl bg-ocean-700 text-white font-bold text-sm active:scale-95 transition-all">關閉視窗</button>
+            </div>
+        </div>
+
+        <!-- 輕量訊息提示 Toast（取代 alert） -->
+        <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+            已複製到剪貼簿
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 高雄 / 台中出發資料切換
+        // ==========================================
+        const cityData = {
+            khh: {
+                badge: '高雄出發',
+                meetTime: '13:50',
+                meetPlace: '高雄小港國際機場 / 華航航空櫃台',
+                outFlight: '中華航空 CI132',
+                outDepTime: '15:50',
+                outDepCity: '高雄 (KHH)',
+                outArrTime: '18:30',
+                inFlight: '中華航空 CI133',
+                inDepTime: '19:30',
+                inArrTime: '20:25',
+                inArrCity: '高雄 (KHH)'
+            },
+            rmq: {
+                badge: '台中出發',
+                meetTime: '14:30',
+                meetPlace: '台中清泉崗機場 / 星宇航空櫃台',
+                outFlight: '星宇航空 JX312',
+                outDepTime: '17:00',
+                outDepCity: '台中 (RMQ)',
+                outArrTime: '19:30',
+                inFlight: '星宇航空 JX313',
+                inDepTime: '20:30',
+                inArrTime: '21:20',
+                inArrCity: '台中 (RMQ)'
+            }
+        };
+
+        function selectCity(city) {
+            const d = cityData[city] || cityData.khh;
+            try { localStorage.setItem('okinawa_city', city); } catch (e) {}
+
+            // 更新按鈕樣式
+            const btnKhh = document.getElementById('btn-city-khh');
+            const btnRmq = document.getElementById('btn-city-rmq');
+            if (city === 'khh') {
+                btnKhh.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-ocean-700 text-white shadow-sm';
+                btnRmq.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-50';
+            } else {
+                btnRmq.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-ocean-700 text-white shadow-sm';
+                btnKhh.className = 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all text-slate-600 hover:bg-slate-50';
+            }
+
+            // 更新頁面內容
+            document.getElementById('badge-city-name').textContent = d.badge;
+            document.getElementById('meet-time').textContent = d.meetTime;
+            document.getElementById('meet-place').textContent = d.meetPlace;
+            document.getElementById('out-flight-no').textContent = d.outFlight;
+            document.getElementById('out-dep-time').textContent = d.outDepTime;
+            document.getElementById('out-dep-city').textContent = d.outDepCity;
+            document.getElementById('out-arr-time').textContent = d.outArrTime;
+            document.getElementById('in-flight-no').textContent = d.inFlight;
+            document.getElementById('in-dep-time').textContent = d.inDepTime;
+            document.getElementById('in-arr-time').textContent = d.inArrTime;
+            document.getElementById('in-arr-city').textContent = d.inArrCity;
+        }
+
+        // ==========================================
+        // 2. 分頁導覽切換
+        // ==========================================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('panel-' + tabName);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-ocean-700', 'bg-ocean-50/80');
+                btn.classList.add('text-slate-400');
+            });
+            const activeNav = document.getElementById('nav-' + tabName);
+            if (activeNav) {
+                activeNav.classList.remove('text-slate-400');
+                activeNav.classList.add('text-ocean-700', 'bg-ocean-50/80');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // 3. 每日行程篩選器 & 飛航安全分類切換
+        // ==========================================
+        function filterDay(day) {
+            document.querySelectorAll('.day-filter-btn').forEach(btn => {
+                btn.className = 'day-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200';
+            });
+            const activeBtn = document.getElementById('day-btn-' + day);
+            if (activeBtn) {
+                activeBtn.className = 'day-filter-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-ocean-700 text-white shadow-sm';
+            }
+
+            document.querySelectorAll('.day-card').forEach(card => {
+                card.style.display = (day === 'all' || card.dataset.day === day) ? 'block' : 'none';
+            });
+        }
+
+        function switchBaggageTab(type) {
+            const types = ['carryon', 'checked', 'prohibited'];
+            const activeColors = {
+                carryon: 'bg-emerald-600 text-white shadow-sm',
+                checked: 'bg-amber-500 text-white shadow-sm',
+                prohibited: 'bg-coral-600 text-white shadow-sm'
+            };
+            types.forEach(t => {
+                const btn = document.getElementById('bag-tab-' + t);
+                const panel = document.getElementById('bag-panel-' + t);
+                if (!btn || !panel) return;
+                if (t === type) {
+                    btn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold transition-all ' + activeColors[t];
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'py-1.5 px-2 rounded-lg text-xs font-bold text-slate-600 transition-all';
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==========================================
+        // 4. 飯店司機大字卡 & 地址複製
+        // ==========================================
+        function openTaxiModal() {
+            document.getElementById('taxi-modal').classList.remove('hidden');
+        }
+        function closeTaxiModal() {
+            document.getElementById('taxi-modal').classList.add('hidden');
+        }
+        function copyHotelAddress() {
+            const text = 'RJホテル 沖縄 那覇 〒900-0016 沖縄県那覇市前島3-10-21 TEL:+81 98-866-10111';
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製飯店日文地址！');
+            } catch (e) {
+                showToast('複製失敗，請長按地址手動複製');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            setTimeout(() => el.classList.add('opacity-0'), 2000);
+        }
+
+        // ==========================================
+        // 5. 沖繩輕軌（單軌電車）19 站資料與渲染
+        // ==========================================
+        const monorailStations = [
+            { num: '01', name: '那霸機場', jp: '那覇空港', time: '約 14 分', hot: true, desc: '進出沖繩門戶、機場限定伴手禮' },
+            { num: '02', name: '赤嶺', jp: '赤嶺', time: '約 11 分', hot: false, desc: '日本最南端車站、漫畫倉庫' },
+            { num: '03', name: '小祿', jp: '小禄', time: '約 9 分', hot: true, desc: 'AEON 那霸購物中心、通堂拉麵、大國藥妝' },
+            { num: '04', name: '奧武山公園', jp: '奥武山公園', time: '約 7 分', hot: false, desc: '奧武山公園、沖宮、護國神社' },
+            { num: '05', name: '壺川', jp: '壺川', time: '約 5 分', hot: false, desc: '那霸中央郵局' },
+            { num: '06', name: '旭橋', jp: '旭橋', time: '約 4 分', hot: true, desc: '那霸巴士總站、傑克牛排館、波之上神宮轉乘' },
+            { num: '07', name: '縣廳前', jp: '県庁前', time: '約 2 分', hot: true, desc: '國際通西側入口、琉貿百貨 (RYUBO)' },
+            { num: '08', name: '美榮橋', jp: '美栄橋', time: '飯店最近站', hot: true, isHotel: true, desc: '🏨 距離 RJ 飯店步行約 6 分鐘！往國際通中段、泊港漁市場' },
+            { num: '09', name: '牧志', jp: '牧志', time: '約 2 分', hot: true, desc: '國際通東側、第一牧志公設市場、唐吉訶德、屋台村' },
+            { num: '10', name: '安里', jp: '安里', time: '約 3 分', hot: false, desc: '榮町市場（在地居酒屋美食街）' },
+            { num: '11', name: '歌町', jp: 'おもろまち', time: '約 5 分', hot: true, desc: 'DFS 沖繩免稅店、Naha Main Place、新都心商圈' },
+            { num: '12', name: '古島', jp: '古島', time: '約 7 分', hot: false, desc: '住宅與文教區' },
+            { num: '13', name: '市立病院前', jp: '市立病院前', time: '約 9 分', hot: false, desc: '那霸市立醫院' },
+            { num: '14', name: '儀保', jp: '儀保', time: '約 11 分', hot: false, desc: '首里金城町石疊道周邊' },
+            { num: '15', name: '首里', jp: '首里', time: '約 13 分', hot: true, desc: '世界遺產 首里城公園、首里蕎麥麵' },
+            { num: '16', name: '石嶺', jp: '石嶺', time: '約 15 分', hot: false, desc: '首里石嶺住宅區' },
+            { num: '17', name: '經塚', jp: '経塚', time: '約 17 分', hot: false, desc: 'San-A 經塚 City 商場' },
+            { num: '18', name: '浦添前田', jp: '浦添前田', time: '約 19 分', hot: false, desc: '浦添城跡、浦添大公園（超長溜滑梯）' },
+            { num: '19', name: 'てだこ浦西', jp: 'てだこ浦西', time: '約 21 分', hot: false, desc: '輕軌終點站、轉乘往沖繩中北部高速巴士' }
+        ];
+
+        function renderMonorail(mode) {
+            const btnAll = document.getElementById('rail-filter-all');
+            const btnHot = document.getElementById('rail-filter-hot');
+            if (mode === 'all') {
+                btnAll.className = 'py-1.5 rounded-lg text-xs font-bold bg-white text-ocean-800 shadow-sm transition-all';
+                btnHot.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 transition-all';
+            } else {
+                btnHot.className = 'py-1.5 rounded-lg text-xs font-bold bg-white text-ocean-800 shadow-sm transition-all';
+                btnAll.className = 'py-1.5 rounded-lg text-xs font-bold text-slate-600 transition-all';
+            }
+
+            const list = mode === 'hot' ? monorailStations.filter(s => s.hot) : monorailStations;
+            const container = document.getElementById('monorail-list');
+            container.innerHTML = '<div class="absolute left-[23px] top-3 bottom-3 w-0.5 bg-ocean-200"></div>' + list.map(s => {
+                const highlight = s.isHotel
+                    ? 'bg-ocean-50 border-2 border-ocean-500 shadow-sm'
+                    : (s.hot ? 'bg-white border border-slate-200' : 'bg-slate-50/70 border border-slate-100');
+                const dotClass = s.isHotel
+                    ? 'bg-coral-500 ring-4 ring-coral-100'
+                    : (s.hot ? 'bg-ocean-600 ring-4 ring-ocean-50' : 'bg-slate-300');
+                return `
+                    <div class="relative flex items-start gap-3">
+                        <div class="relative z-10 mt-3 w-4 h-4 rounded-full ${dotClass} shrink-0 flex items-center justify-center">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                        </div>
+                        <div class="flex-1 rounded-xl p-2.5 ${highlight}">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-800 text-white">${s.num}</span>
+                                    <span class="text-sm font-bold text-slate-800">${s.name}</span>
+                                    <span class="text-[11px] text-slate-400">${s.jp}</span>
+                                </div>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${s.isHotel ? 'bg-coral-500 text-white' : 'bg-ocean-50 text-ocean-700'}">${s.time}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${s.desc}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 6. 日幣匯率換算器
+        // ==========================================
+        let isTaxFree = false;
+
+        function getRate() {
+            const v = parseFloat(document.getElementById('input-rate').value);
+            return (isNaN(v) || v <= 0) ? 0.215 : v;
+        }
+
+        function onRateChange() {
+            const rate = getRate();
+            try { localStorage.setItem('okinawa_jpy_rate', rate); } catch (e) {}
+            convertFromJPY();
+            renderQuickRateTable();
+        }
+
+        function convertFromJPY() {
+            const jpy = parseFloat(document.getElementById('input-jpy').value);
+            const twdInput = document.getElementById('input-twd');
+            const hint = document.getElementById('taxfree-hint');
+            if (isNaN(jpy)) {
+                twdInput.value = '';
+                hint.textContent = '';
+                return;
+            }
+            const effectiveJpy = isTaxFree ? (jpy / 1.1) : jpy;
+            twdInput.value = Math.round(effectiveJpy * getRate());
+            hint.textContent = isTaxFree ? `免稅後約 ¥${Math.round(effectiveJpy).toLocaleString()}` : '';
+        }
+
+        function convertFromTWD() {
+            const twd = parseFloat(document.getElementById('input-twd').value);
+            const jpyInput = document.getElementById('input-jpy');
+            const hint = document.getElementById('taxfree-hint');
+            if (isNaN(twd)) {
+                jpyInput.value = '';
+                hint.textContent = '';
+                return;
+            }
+            let jpy = twd / getRate();
+            if (isTaxFree) jpy = jpy * 1.1;
+            jpyInput.value = Math.round(jpy);
+            hint.textContent = isTaxFree ? '已反推含稅定價' : '';
+        }
+
+        function addJPY(amount) {
+            const input = document.getElementById('input-jpy');
+            const cur = parseFloat(input.value) || 0;
+            input.value = cur + amount;
+            convertFromJPY();
+        }
+
+        function clearCurrency() {
+            document.getElementById('input-jpy').value = '';
+            document.getElementById('input-twd').value = '';
+            document.getElementById('taxfree-hint').textContent = '';
+        }
+
+        function toggleTaxFree() {
+            isTaxFree = !isTaxFree;
+            const btn = document.getElementById('btn-taxfree');
+            if (isTaxFree) {
+                btn.textContent = '已開啟 (÷1.1)';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white shadow-sm active:scale-95 transition-all';
+            } else {
+                btn.textContent = '未開啟';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-amber-800 border border-amber-300 shadow-sm active:scale-95 transition-all';
+            }
+            convertFromJPY();
+        }
+
+        function renderQuickRateTable() {
+            const rate = getRate();
+            const amounts = [500, 1000, 2000, 3000, 5000, 5500, 10000, 30000];
+            document.getElementById('quick-rate-table').innerHTML = amounts.map(amt => `
+                <button onclick="document.getElementById('input-jpy').value=${amt};convertFromJPY();" class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-ocean-50 border border-slate-100 active:scale-[0.98] transition-all">
+                    <span class="font-bold text-slate-700">¥${amt.toLocaleString()}</span>
+                    <span class="font-black text-ocean-700">NT$ ${Math.round(amt * rate).toLocaleString()}</span>
+                </button>
+            `).join('');
+        }
+
+        async function fetchLiveRate() {
+            const btn = document.getElementById('btn-fetch-rate');
+            const status = document.getElementById('rate-status');
+            btn.textContent = '更新中...';
+            try {
+                const res = await fetch('https://open.er-api.com/v6/latest/JPY');
+                const data = await res.json();
+                if (data && data.rates && data.rates.TWD) {
+                    const live = Number(data.rates.TWD.toFixed(4));
+                    document.getElementById('input-rate').value = live;
+                    onRateChange();
+                    status.textContent = '已同步最新市場匯率';
+                    showToast(`匯率已更新：1 JPY = ${live} TWD`);
+                } else {
+                    throw new Error('No rate');
+                }
+            } catch (e) {
+                status.textContent = '離線模式，請手動微調匯率';
+                showToast('目前無法連線更新，可手動輸入匯率');
+            } finally {
+                btn.textContent = '🔄 更新即時匯率';
+            }
+        }
+
+        // ==========================================
+        // 7. 互動式行李清單與個人備忘錄
+        // ==========================================
+        const checklistGroups = [
+            {
+                title: '🛂 重要證件與財務',
+                items: [
+                    { id: 'doc_1', label: '護照（確認效期 6 個月以上）' },
+                    { id: 'doc_2', label: '本電子行前手冊（已存手機）' },
+                    { id: 'doc_3', label: '信用卡及日圓現金' },
+                    { id: 'doc_4', label: '旅遊保險資料' },
+                    { id: 'doc_5', label: '緊急聯絡資訊' },
+                    { id: 'doc_6', label: '國際駕照 / 日文譯本（如有租車）' }
+                ]
+            },
+            {
+                title: '🧥 衣物用品',
+                items: [
+                    { id: 'clo_1', label: '秋裝薄長袖' },
+                    { id: 'clo_2', label: '防風外套（防風防微雨兼早晚保暖）' },
+                    { id: 'clo_3', label: '舒適好走的鞋' },
+                    { id: 'clo_4', label: '遮陽帽及太陽眼鏡' },
+                    { id: 'clo_5', label: '防曬乳與護唇膏' },
+                    { id: 'clo_6', label: '折疊雨傘或輕便雨衣' }
+                ]
+            },
+            {
+                title: '📱 電子用品',
+                items: [
+                    { id: 'ele_1', label: '手機及充電線' },
+                    { id: 'ele_2', label: '行動電源（務必放隨身行李！）' },
+                    { id: 'ele_3', label: '日本網卡 / eSIM / 漫遊開通' },
+                    { id: 'ele_4', label: '需要的轉接頭或多孔充電器' }
+                ]
+            },
+            {
+                title: '🩺 健康與隨身用品',
+                items: [
+                    { id: 'hea_1', label: '個人常備與慢性病處方藥品（隨身備一天份）' },
+                    { id: 'hea_2', label: '腸胃藥、感冒藥、止痛藥、暈車/暈船藥' },
+                    { id: 'hea_3', label: '防蚊用品' },
+                    { id: 'hea_4', label: '個人醫療用品' },
+                    { id: 'hea_5', label: '隨身水壺 / 筆（填寫入境卡用）' }
+                ]
+            }
+        ];
+
+        let checkedState = {};
+
+        function loadChecklistState() {
+            try {
+                const saved = localStorage.getItem('okinawa_checklist');
+                if (saved) checkedState = JSON.parse(saved);
+            } catch (e) { checkedState = {}; }
+        }
+
+        function toggleCheck(id) {
+            checkedState[id] = !checkedState[id];
+            try { localStorage.setItem('okinawa_checklist', JSON.stringify(checkedState)); } catch (e) {}
+            renderChecklist();
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            let total = 0, done = 0;
+
+            container.innerHTML = checklistGroups.map(group => {
+                const itemsHtml = group.items.map(item => {
+                    total++;
+                    const isChecked = !!checkedState[item.id];
+                    if (isChecked) done++;
+                    return `
+                        <label onclick="toggleCheck('${item.id}')" class="flex items-center gap-3 py-2 border-b border-slate-100 last:border-none cursor-pointer select-none">
+                            <span class="w-5 h-5 rounded-md flex items-center justify-center border-2 transition-all shrink-0 ${isChecked ? 'bg-ocean-600 border-ocean-600 text-white' : 'border-slate-300 bg-white'}">
+                                ${isChecked ? '✓' : ''}
+                            </span>
+                            <span class="text-xs font-medium leading-snug ${isChecked ? 'check-done' : 'text-slate-700'}">${item.label}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                        <h3 class="text-sm font-bold text-slate-800 mb-2">${group.title}</h3>
+                        <div>${itemsHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('checklist-progress-text').textContent = `${done} / ${total} (${pct}%)`;
+            document.getElementById('checklist-progress-bar').style.width = pct + '%';
+        }
+
+        let memoTimer = null;
+        function saveMemo() {
+            const val = document.getElementById('personal-memo').value;
+            try { localStorage.setItem('okinawa_memo', val); } catch (e) {}
+            const status = document.getElementById('memo-status');
+            status.classList.remove('opacity-0');
+            clearTimeout(memoTimer);
+            memoTimer = setTimeout(() => status.classList.add('opacity-0'), 1500);
+        }
+
+        // ==========================================
+        // 8. 頁面初始化
+        // ==========================================
+        window.onload = function () {
+            // 還原出發城市
+            let savedCity = 'khh';
+            try { savedCity = localStorage.getItem('okinawa_city') || 'khh'; } catch (e) {}
+            selectCity(savedCity);
+
+            // 還原匯率
+            try {
+                const savedRate = localStorage.getItem('okinawa_jpy_rate');
+                if (savedRate) document.getElementById('input-rate').value = savedRate;
+            } catch (e) {}
+            renderQuickRateTable();
+
+            // 渲染輕軌與行李清單
+            renderMonorail('all');
+            loadChecklistState();
+            renderChecklist();
+
+            // 還原備忘錄
+            try {
+                const savedMemo = localStorage.getItem('okinawa_memo');
+                if (savedMemo) document.getElementById('personal-memo').value = savedMemo;
+            } catch (e) {}
+        };
+    </script>
+</body>
+</html>
